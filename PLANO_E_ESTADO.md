@@ -92,6 +92,20 @@ Solicitado em 07/12/2026. Três entregas:
 
 ---
 
+### 2.5 Matérias da avaliação e verso do certificado
+
+Na preparação de uma nova trilha neste aparelho, o responsável confirmará a senha
+e selecionará ao menos um tema. A seleção será persistida junto com a tentativa.
+Tentativas anteriores sem seleção explícita continuarão com os 17 temas. A nota e
+o limite de aprovação considerarão apenas as questões dos temas selecionados.
+
+O certificado guardará os títulos dos temas na emissão e os apresentará no verso
+do PDF e na tela. Para certificados antigos, serão usados os títulos do registro
+existente ou a configuração anterior. Uma nova tentativa preservará o certificado
+anterior até nova emissão. O aplicativo mantém um único login e progresso local.
+
+---
+
 ## 3. Registro de alterações
 
 - **07/12/2026** — Estado da seção 1 registrado em commit; documento criado.
