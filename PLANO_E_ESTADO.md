@@ -38,7 +38,8 @@ App offline de integração/reintegração em Segurança da Informação da Mund
 - Seleção local de matérias por tentativa, protegida pela senha existente.
 - Certificado com matérias na tela e em segunda página do PDF, com recuperação de
   registros anteriores.
-- A aplicação à pasta original e a geração do APK aguardam acesso de gravação e JDK 17.
+- A aplicação à pasta original aguarda acesso ao repositório. Um APK separado de
+  teste foi compilado e instalado no emulador com configuração temporária de build.
 
 ### 1.3 Qualidade
 
@@ -119,9 +120,11 @@ O administrador entra com as credenciais existentes, cadastra pessoas com nome e
 senha e atribui os temas de cada avaliação. Cada colaborador entra com seu nome e
 senha e tem acesso à própria avaliação e certificado. O progresso é independente.
 O administrador poderá demonstrar toda a trilha em um progresso separado.
+Cada usuário poderá alterar a própria senha, confirmando a senha atual. O
+administrador poderá redefinir a senha inicial quando necessário.
 
-Os dados e as contas desta etapa ficam no próprio aparelho, sem sincronização entre
-aparelhos. Os dados antigos de administrador serão preservados. A implementação
+Os dados e as contas desta etapa ficam no próprio aparelho, conforme confirmado
+pelo proprietário, sem sincronização entre aparelhos. Os dados antigos de administrador serão preservados. A implementação
 deverá permitir troca de usuário e manter os temas do certificado após a emissão.
 
 ---
@@ -155,3 +158,14 @@ deverá permitir troca de usuário e manter os temas do certificado após a emis
   inacessível à sessão e incompatibilidade do JDK 25 disponível com o ambiente.
   Não houve teste de interface em emulador nesta sessão. A pasta original recusou
   gravação e precisa receber as alterações após acesso ser restabelecido.
+
+- **07/12/2026** - Perfis locais implementados. Administrador cadastra nome, senha
+  e temas de cada usuário, pode alterar a prova ou redefinir a senha e visualizar
+  todas as questões. Usuários entram com nome e senha, podem alterar a própria
+  senha e acessam apenas sua trilha. A migração SQLite 1→2 preserva as tabelas
+  existentes e cria a tabela de usuários; cada usuário possui progresso isolado.
+  No emulador foi criada a conta de exemplo Teste Exemplo, trocada a senha,
+  confirmada a recusa da antiga e o acesso com a nova. Prova de duas matérias
+  concluída com 4/4, certificado emitido, conteúdo exibido e PDF de duas páginas
+  verificado. A conta e o certificado são dados fictícios de teste.
+  O APK de teste usa identificador separado para preservar o app instalado.

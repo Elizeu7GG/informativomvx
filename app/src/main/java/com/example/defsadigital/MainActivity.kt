@@ -1,6 +1,7 @@
 package com.example.defsadigital
 
 import android.content.DialogInterface
+import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.os.Bundle
@@ -8,6 +9,7 @@ import android.text.InputType
 import android.view.Menu
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.os.bundleOf
@@ -19,6 +21,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.defsadigital.databinding.ActivityMainBinding
+import com.example.defsadigital.db.UsuariosRepository
 import com.example.defsadigital.ui.relatos.RelatosFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
@@ -35,7 +38,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        if (!Sessao.ativa(this)) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -47,6 +54,10 @@ class MainActivity : AppCompatActivity() {
         val drawerLayout: DrawerLayout = binding.drawerLayout
         val navView: NavigationView = binding.navView
         val navController = findNavController(R.id.nav_host_fragment_content_main)
+        val admin = Sessao.administrador(this)
+        navView.getHeaderView(0).findViewById<TextView>(R.id.textView).text =
+            if (admin) Credenciais.EMAIL else Sessao.nome(this)
+        navView.menu.findItem(R.id.nav_relatos).isVisible = admin
 
         appBarConfiguration = AppBarConfiguration(
             Cursos.destinos.keys + setOf(R.id.nav_inicio, R.id.nav_relatos),
@@ -56,6 +67,17 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         navView.setNavigationItemSelectedListener { item ->
+            if (item.itemId == R.id.menu_sair) {
+                drawerLayout.closeDrawer(navView)
+                Sessao.sair(this)
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+                return@setNavigationItemSelectedListener true
+            }
+            if (!admin && item.itemId != R.id.nav_inicio && item.itemId != R.id.menu_alterar_senha) {
+                drawerLayout.closeDrawer(navView)
+                return@setNavigationItemSelectedListener true
+            }
             if (item.itemId == R.id.menu_alterar_senha) {
                 drawerLayout.closeDrawer(navView)
                 pedirNovaSenha()
@@ -79,7 +101,7 @@ class MainActivity : AppCompatActivity() {
         val fab = binding.appBarMain.fab
         navController.addOnDestinationChangedListener { _, destination, _ ->
             navView.setCheckedItem(destination.id)
-            fab.isVisible = destination.id != R.id.nav_relatos &&
+            fab.isVisible = admin && destination.id != R.id.nav_relatos &&
                 destination.id != R.id.nav_trilha &&
                 destination.id != R.id.nav_certificado
         }
@@ -150,14 +172,18 @@ class MainActivity : AppCompatActivity() {
                 val nova = inputNova.text.toString()
                 val confirma = inputConfirma.text.toString()
                 when {
-                    !Credenciais.confere(this, atual) ->
+                    !senhaAtualCorreta(atual) ->
                         inputAtual.error = getString(R.string.senha_atual_errada)
                     nova.length < 4 ->
                         inputNova.error = getString(R.string.senha_curta)
                     nova != confirma ->
                         inputConfirma.error = getString(R.string.senha_nao_conferem)
                     else -> {
-                        Credenciais.alterar(this, nova)
+                        if (Sessao.administrador(this)) {
+                            Credenciais.alterar(this, nova)
+                        } else {
+                            UsuariosRepository(this).atualizarSenha(Sessao.usuarioId(this), nova)
+                        }
                         dialog.dismiss()
                         Snackbar.make(
                             binding.root,
@@ -169,6 +195,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
         dialog.show()
+    }
+
+    private fun senhaAtualCorreta(senha: String): Boolean {
+        if (Sessao.administrador(this)) return Credenciais.confere(this, senha)
+        val usuario = UsuariosRepository(this).autenticar(Sessao.nome(this), senha)
+        return usuario?.id == Sessao.usuarioId(this)
     }
 
     private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density).toInt()

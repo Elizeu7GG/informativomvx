@@ -3,6 +3,8 @@ package com.example.defsadigital.trilha
 import android.content.Context
 import android.util.Log
 import com.google.gson.Gson
+import com.example.defsadigital.Sessao
+import com.example.defsadigital.db.UsuariosRepository
 
 /**
  * Persistencia simples em SharedPreferences: `trilha_progresso` / `estado_v1`.
@@ -13,7 +15,11 @@ import com.google.gson.Gson
 class ProgressoTrilhaRepository(context: Context) {
 
     private val appContext = context.applicationContext
-    private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private val usuarioId = Sessao.usuarioId(appContext)
+    private val prefs = appContext.getSharedPreferences(
+        if (usuarioId > 0) "${PREFS}_usuario_$usuarioId" else PREFS,
+        Context.MODE_PRIVATE
+    )
     private val gson = Gson()
 
     /**
@@ -29,13 +35,28 @@ class ProgressoTrilhaRepository(context: Context) {
             null
         }
 
-        val estado = if (salvo == null || salvo.colaborador?.email != email) {
+        val usuario = if (usuarioId > 0) {
+            requireNotNull(UsuariosRepository(appContext).buscar(usuarioId)) {
+                "Usuário da sessão não encontrado."
+            }
+        } else null
+        var estado = if (salvo == null || salvo.colaborador?.email != email) {
             ProgressoTrilha(
                 versao = ProgressoTrilha.VERSAO_ATUAL,
-                colaborador = Colaborador(email = email)
+                colaborador = Colaborador(nome = usuario?.nome.orEmpty(), email = email),
+                temasSelecionados = usuario?.temas
             )
         } else {
             salvo
+        }
+        if (usuario != null && estado.temasSelecionados != usuario.temas) {
+            estado = ProgressoTrilha(
+                colaborador = estado.colaborador,
+                certificado = estado.certificado,
+                temasSelecionados = usuario.temas,
+                certificadoDaTentativa = false
+            )
+            salvarSincrono(estado)
         }
         return TrilhaEngine.normalizar(estado, config.paraTemas(estado.temasSelecionados))
     }
@@ -51,7 +72,13 @@ class ProgressoTrilhaRepository(context: Context) {
     }
 
     fun resetar(estadoAtual: ProgressoTrilha, config: TrilhaConfig): ProgressoTrilha {
-        val novo = TrilhaEngine.reiniciar(estadoAtual, config)
+        val reiniciado = TrilhaEngine.reiniciar(estadoAtual, config)
+        val novo = if (usuarioId > 0) {
+            TrilhaEngine.normalizar(
+                reiniciado.copy(temasSelecionados = estadoAtual.temasSelecionados),
+                config
+            )
+        } else reiniciado
         salvarSincrono(novo)
         return novo
     }

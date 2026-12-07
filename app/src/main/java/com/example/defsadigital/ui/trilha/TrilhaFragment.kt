@@ -31,6 +31,7 @@ import androidx.webkit.WebViewAssetLoader
 import com.bumptech.glide.Glide
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
+import com.example.defsadigital.Sessao
 import com.example.defsadigital.databinding.CardQuestaoTrilhaBinding
 import com.example.defsadigital.databinding.FragmentTrilhaBinding
 import com.example.defsadigital.db.CertificadosRepository
@@ -733,6 +734,7 @@ class TrilhaFragment : Fragment() {
             hint = getString(R.string.trilha_nome_dica)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
             setText(colaborador?.nome.orEmpty())
+            isEnabled = Sessao.administrador(requireContext())
             setSelection(text.length)
         }
 

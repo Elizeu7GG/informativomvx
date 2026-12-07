@@ -21,6 +21,10 @@
             android:id="@+id/menu_alterar_senha"
             android:icon="@android:drawable/ic_menu_manage"
             android:title="@string/menu_alterar_senha" />
+        <item
+            android:id="@+id/menu_sair"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="Sair da conta" />
     </group>
 
 </menu>

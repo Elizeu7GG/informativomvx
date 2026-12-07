@@ -197,7 +197,7 @@ object CertificadoPdf {
         y += 18f
         canvas.drawText("Código: ${certificado.codigo}", esquerda, y, detalhes)
         y += 18f
-        canvas.drawText("E-mail: $email", esquerda, y, detalhes)
+        if (email.isNotBlank()) canvas.drawText("E-mail: $email", esquerda, y, detalhes)
 
         val rodape = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = sans

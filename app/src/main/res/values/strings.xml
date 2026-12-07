@@ -35,7 +35,7 @@
     <string name="relato_falha">Não foi possível salvar o ticket. Tente novamente.</string>
     <string name="relato_ticket">Ticket aberto · %1$s</string>
     <string name="relato_historico">Tickets registrados</string>
-    <string name="login_email">E-mail</string>
+    <string name="login_email">Nome de usuário ou e-mail do administrador</string>
     <string name="login_logo_description">Logo da Mundivox</string>
     <string name="login_password">Senha</string>
     <string name="login_submit">Entrar</string>

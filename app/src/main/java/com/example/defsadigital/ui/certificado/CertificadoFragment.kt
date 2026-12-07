@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
+import com.example.defsadigital.Sessao
 import com.example.defsadigital.databinding.FragmentCertificadoBinding
 import com.example.defsadigital.db.CertificadosRepository
 import com.example.defsadigital.trilha.Certificado
@@ -80,6 +81,7 @@ class CertificadoFragment : Fragment() {
         val email = estado.colaborador?.email ?: ProgressoTrilhaRepository.EMAIL_PADRAO
 
         binding.textNome.text = nome
+        binding.textEmail.isVisible = Sessao.administrador(requireContext())
         binding.textEmail.text = getString(R.string.certificado_email, email)
         val cpf = certificado.cpf.ifBlank { estado.colaborador?.cpf.orEmpty() }
         if (Cpf.valido(cpf)) {
@@ -114,8 +116,9 @@ class CertificadoFragment : Fragment() {
         val email = estadoAtual?.colaborador?.email ?: ProgressoTrilhaRepository.EMAIL_PADRAO
         try {
             val ordem = ContentRepository.getTrilhaConfig()?.ordem.orEmpty()
+            val emailExibido = if (Sessao.administrador(requireContext())) email else ""
             val uri = CertificadoPdf.gerar(
-                requireContext(), certificado, email, temasDoCertificado(certificado, ordem)
+                requireContext(), certificado, emailExibido, temasDoCertificado(certificado, ordem)
             )
             CertificadoPdf.compartilhar(requireContext(), uri)
         } catch (e: Exception) {

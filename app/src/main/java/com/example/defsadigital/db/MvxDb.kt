@@ -15,6 +15,7 @@ class MvxDb private constructor(context: Context) :
     SQLiteOpenHelper(context.applicationContext, NOME, null, VERSAO) {
 
     override fun onCreate(db: SQLiteDatabase) {
+        criarUsuarios(db)
         db.execSQL(
             """
             CREATE TABLE senhas (
@@ -39,15 +40,23 @@ class MvxDb private constructor(context: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, versaoAntiga: Int, versaoNova: Int) {
-        // MVP: recria do zero. Evolucoes futuras devem usar migracoes incrementais.
-        db.execSQL("DROP TABLE IF EXISTS senhas")
-        db.execSQL("DROP TABLE IF EXISTS certificados_emitidos")
-        onCreate(db)
+        if (versaoAntiga < 2) criarUsuarios(db)
+    }
+
+    private fun criarUsuarios(db: SQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE usuarios (
+                _id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                senha_hash TEXT NOT NULL,
+                temas TEXT NOT NULL
+            )
+        """.trimIndent())
     }
 
     companion object {
         private const val NOME = "mvx.db"
-        private const val VERSAO = 1
+        private const val VERSAO = 2
 
         @Volatile
         private var instancia: MvxDb? = null

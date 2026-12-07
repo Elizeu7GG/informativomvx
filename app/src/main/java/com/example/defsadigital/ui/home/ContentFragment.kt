@@ -5,6 +5,7 @@ import android.content.DialogInterface
 import android.text.InputType
 import android.widget.EditText
 import android.widget.Toast
+import android.database.sqlite.SQLiteConstraintException
 import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +21,9 @@ import com.bumptech.glide.Glide
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.Cursos
 import com.example.defsadigital.Credenciais
+import com.example.defsadigital.Sessao
+import com.example.defsadigital.db.UsuariosRepository
+import com.example.defsadigital.db.Usuario
 import com.example.defsadigital.trilha.Colaborador
 import com.example.defsadigital.R
 import com.example.defsadigital.databinding.FragmentContentBinding
@@ -82,7 +86,11 @@ class ContentFragment : Fragment() {
             if (destinationId == R.id.nav_inicio) {
                 showCampaigns()
                 it.texto_apos_banners?.let { guide ->
-                    binding.portalGuide.text = Html.fromHtml(guide, Html.FROM_HTML_MODE_LEGACY)
+                    binding.portalGuide.text = if (Sessao.administrador(requireContext())) {
+                        Html.fromHtml(guide, Html.FROM_HTML_MODE_LEGACY)
+                    } else {
+                        "Sua avaliação foi preparada pelo administrador. Abra Minha prova para começar."
+                    }
                     binding.portalGuide.isVisible = true
                 }
             }
@@ -131,7 +139,7 @@ class ContentFragment : Fragment() {
             return
         }
 
-        if (courseKey == null) return
+        if (courseKey == null || !Sessao.administrador(requireContext())) return
 
         if (Cursos.concluido(requireContext(), courseKey)) {
             addAction(getString(R.string.leitura_concluida)).isEnabled = false
@@ -159,8 +167,20 @@ class ContentFragment : Fragment() {
      */
     private fun renderHomeActions() {
         val config = ContentRepository.getTrilhaConfig()
+        val admin = Sessao.administrador(requireContext())
+        if (admin && config != null) {
+            addAction("Cadastrar usuário e prova", outlined = false) {
+                cadastrarUsuario(config)
+            }
+            addAction("Ver usuários cadastrados") {
+                listarUsuarios()
+            }
+            addAction("Visualizar todas as questões") {
+                visualizarQuestoes(config)
+            }
+        }
         val heading = TextView(requireContext()).apply {
-            text = getString(R.string.trilha_titulo)
+            text = if (admin) "Demonstração da trilha completa" else "Minha prova"
             setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Subtitle1)
             setPadding(0, dp(8), 0, dp(4))
         }
@@ -190,11 +210,7 @@ class ContentFragment : Fragment() {
                 else -> getString(R.string.trilha_iniciar)
             }
             addAction(rotulo, outlined = false) {
-                if (!iniciou && estado.temasSelecionados == null) {
-                    autenticarResponsavel(repositorio, estado, config)
-                } else {
-                    findNavController().navigate(R.id.nav_trilha)
-                }
+                findNavController().navigate(R.id.nav_trilha)
             }
 
             if (estado.certificado != null) {
@@ -210,56 +226,64 @@ class ContentFragment : Fragment() {
             }
         }
 
-        addAction(getString(R.string.relatos)) {
-            findNavController().navigate(R.id.nav_relatos)
+        if (admin) {
+            addAction(getString(R.string.relatos)) {
+                findNavController().navigate(R.id.nav_relatos)
+            }
         }
     }
 
-    private fun autenticarResponsavel(
-        repositorio: ProgressoTrilhaRepository,
-        estado: ProgressoTrilha,
-        config: TrilhaConfig
-    ) {
+    private fun cadastrarUsuario(config: TrilhaConfig) {
+        val nome = EditText(requireContext()).apply {
+            hint = "Nome completo de acesso"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+        }
         val senha = EditText(requireContext()).apply {
-            hint = "Senha do responsável"
+            hint = "Senha inicial (mínimo 4 caracteres)"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            setPadding(dp(20), dp(8), dp(20), dp(8))
+        }
+        val container = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), 0)
+            addView(nome)
+            addView(senha)
         }
         val dialogo = MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Preparar avaliação")
-            .setMessage("O responsável deve confirmar a senha para escolher as matérias.")
-            .setView(senha)
-            .setPositiveButton("Continuar", null)
+            .setTitle("Cadastrar usuário")
+            .setView(container)
+            .setPositiveButton("Escolher matérias", null)
             .setNegativeButton(R.string.trilha_cancelar, null)
             .create()
         dialogo.setOnShowListener {
             dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-                if (!Credenciais.confere(requireContext(), senha.text.toString())) {
-                    senha.error = "Senha incorreta."
-                } else {
-                    dialogo.dismiss()
-                    escolherMaterias(repositorio, estado, config)
+                val nomeDigitado = nome.text.toString().trim()
+                val senhaDigitada = senha.text.toString()
+                when {
+                    nomeDigitado.isBlank() || nomeDigitado.equals(Credenciais.EMAIL, true) ->
+                        nome.error = "Informe um nome de usuário válido."
+                    senhaDigitada.length < 4 ->
+                        senha.error = "Use pelo menos 4 caracteres."
+                    else -> {
+                        dialogo.dismiss()
+                        selecionarProva(config, nomeDigitado, senhaDigitada)
+                    }
                 }
             }
         }
         dialogo.show()
     }
 
-    private fun escolherMaterias(
-        repositorio: ProgressoTrilhaRepository,
-        estado: ProgressoTrilha,
-        config: TrilhaConfig
-    ) {
-        val selecionados = BooleanArray(config.ordem.size) { true }
+    private fun selecionarProva(config: TrilhaConfig, nome: String, senha: String) {
+        val selecionados = BooleanArray(config.ordem.size)
         val nomes = config.ordem.map { chave ->
             ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
         }.toTypedArray()
         val dialogo = MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Matérias da avaliação")
+            .setTitle("Matérias para $nome")
             .setMultiChoiceItems(nomes, selecionados) { _, indice, marcado ->
                 selecionados[indice] = marcado
             }
-            .setPositiveButton("Iniciar", null)
+            .setPositiveButton("Cadastrar", null)
             .setNegativeButton(R.string.trilha_cancelar, null)
             .create()
         dialogo.setOnShowListener {
@@ -268,20 +292,130 @@ class ContentFragment : Fragment() {
                 if (temas.isEmpty()) {
                     Toast.makeText(requireContext(), "Selecione pelo menos uma matéria.", Toast.LENGTH_LONG).show()
                 } else {
-                    val nova = estado.copy(
-                        colaborador = Colaborador(email = ProgressoTrilhaRepository.EMAIL_PADRAO),
-                        temaAtual = 0,
-                        temas = emptyMap(),
-                        temasSelecionados = temas,
-                        certificadoDaTentativa = false
-                    )
-                    repositorio.salvarSincrono(TrilhaEngine.normalizar(nova, config.paraTemas(temas)))
-                    dialogo.dismiss()
-                    findNavController().navigate(R.id.nav_trilha)
+                    try {
+                        UsuariosRepository(requireContext()).cadastrar(nome, senha, temas)
+                        dialogo.dismiss()
+                        Snackbar.make(binding.root, "Usuário e prova cadastrados.", Snackbar.LENGTH_LONG).show()
+                    } catch (e: SQLiteConstraintException) {
+                        Toast.makeText(requireContext(), "Já existe um usuário com esse nome.", Toast.LENGTH_LONG).show()
+                    }
                 }
             }
         }
         dialogo.show()
+    }
+
+    private fun listarUsuarios() {
+        val usuarios = UsuariosRepository(requireContext()).listar()
+        if (usuarios.isEmpty()) {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Usuários e provas")
+                .setMessage("Nenhum usuário cadastrado.")
+                .setPositiveButton("Fechar", null)
+                .show()
+            return
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Usuários cadastrados")
+            .setItems(usuarios.map { it.nome }.toTypedArray()) { _, indice ->
+                detalhesUsuario(usuarios[indice])
+            }
+            .setNegativeButton("Fechar", null)
+            .show()
+    }
+
+    private fun detalhesUsuario(usuario: Usuario) {
+        val materias = usuario.temas.map { chave ->
+            ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(usuario.nome)
+            .setMessage("Matérias da prova:\n" + materias.joinToString("\n") { "• $it" })
+            .setPositiveButton("Alterar prova") { _, _ -> alterarProva(usuario) }
+            .setNeutralButton("Trocar senha") { _, _ -> redefinirSenha(usuario) }
+            .setNegativeButton("Fechar", null)
+            .show()
+    }
+
+    private fun alterarProva(usuario: Usuario) {
+        val config = ContentRepository.getTrilhaConfig() ?: return
+        val selecionados = BooleanArray(config.ordem.size) { config.ordem[it] in usuario.temas }
+        val nomes = config.ordem.map { chave ->
+            ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
+        }.toTypedArray()
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Prova de ${usuario.nome}")
+            .setMultiChoiceItems(nomes, selecionados) { _, indice, marcado -> selecionados[indice] = marcado }
+            .setPositiveButton("Continuar", null)
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .create()
+        dialogo.setOnShowListener {
+            dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val temas = config.ordem.filterIndexed { indice, _ -> selecionados[indice] }
+                if (temas.isEmpty()) {
+                    Toast.makeText(requireContext(), "Selecione pelo menos uma matéria.", Toast.LENGTH_LONG).show()
+                } else if (temas == usuario.temas) {
+                    dialogo.dismiss()
+                } else {
+                    MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Alterar prova")
+                        .setMessage("A alteração reinicia as respostas dessa pessoa. O certificado já emitido será preservado.")
+                        .setPositiveButton("Alterar") { _, _ ->
+                            UsuariosRepository(requireContext()).atualizarTemas(usuario.id, temas)
+                            dialogo.dismiss()
+                            Snackbar.make(binding.root, "Prova atualizada.", Snackbar.LENGTH_LONG).show()
+                        }
+                        .setNegativeButton(R.string.trilha_cancelar, null)
+                        .show()
+                }
+            }
+        }
+        dialogo.show()
+    }
+
+    private fun redefinirSenha(usuario: Usuario) {
+        val senha = EditText(requireContext()).apply {
+            hint = "Nova senha"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Senha de ${usuario.nome}")
+            .setView(senha)
+            .setPositiveButton("Salvar", null)
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .create()
+        dialogo.setOnShowListener {
+            dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val nova = senha.text.toString()
+                if (nova.length < 4) {
+                    senha.error = "Use pelo menos 4 caracteres."
+                } else {
+                    UsuariosRepository(requireContext()).atualizarSenha(usuario.id, nova)
+                    dialogo.dismiss()
+                    Snackbar.make(binding.root, "Senha atualizada.", Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
+        dialogo.show()
+    }
+
+    private fun visualizarQuestoes(config: TrilhaConfig) {
+        val conteudo = config.ordem.map { chave ->
+            val titulo = ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
+            val questoes = ContentRepository.getQuestoesConfiguradas(chave)
+            val texto = questoes.mapIndexed { indice, questao ->
+                "${indice + 1}. ${questao.pergunta}\n" +
+                    questao.opcoes.mapIndexed { opcao, textoOpcao ->
+                        "${('A'.code + opcao).toChar()}) $textoOpcao"
+                    }.joinToString("\n")
+            }.joinToString("\n\n")
+            "$titulo\n\n$texto"
+        }.joinToString("\n\n────────────────\n\n")
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Demonstração das questões")
+            .setMessage(conteudo)
+            .setPositiveButton("Fechar", null)
+            .show()
     }
 
     private fun confirmarReset(
