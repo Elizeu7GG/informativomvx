@@ -129,6 +129,16 @@ deverá permitir troca de usuário e manter os temas do certificado após a emis
 
 ---
 
+### 2.7 Marco Civil da Internet
+
+Adicionar tópico compacto sobre a Lei nº 12.965/2014, com três questões e
+feedback, verificadas na legislação. Incluí-lo na escolha de avaliações,
+demonstração e certificado. A interface da trilha deve exibir três questões
+sequenciais quando o tema as exigir. Preservar os progressos e certificados
+anteriores. A trilha completa terá 18 temas e 36 questões.
+
+---
+
 ## 3. Registro de alterações
 
 - **07/12/2026** — Estado da seção 1 registrado em commit; documento criado.
