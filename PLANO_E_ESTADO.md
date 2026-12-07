@@ -113,6 +113,19 @@ anterior até nova emissão. O aplicativo mantém um único login e progresso lo
 
 ---
 
+### 2.6 Perfis e avaliações por pessoa
+
+O administrador entra com as credenciais existentes, cadastra pessoas com nome e
+senha e atribui os temas de cada avaliação. Cada colaborador entra com seu nome e
+senha e tem acesso à própria avaliação e certificado. O progresso é independente.
+O administrador poderá demonstrar toda a trilha em um progresso separado.
+
+Os dados e as contas desta etapa ficam no próprio aparelho, sem sincronização entre
+aparelhos. Os dados antigos de administrador serão preservados. A implementação
+deverá permitir troca de usuário e manter os temas do certificado após a emissão.
+
+---
+
 ## 3. Registro de alterações
 
 - **07/12/2026** — Estado da seção 1 registrado em commit; documento criado.
