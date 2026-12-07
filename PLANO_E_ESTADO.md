@@ -33,6 +33,13 @@ App offline de integração/reintegração em Segurança da Informação da Mund
   dinâmicas (**17 temas / 33 questões**) na tela e no PDF (FileProvider + compartilhamento).
 - **Texto-guia da home** atualizado para refletir os 17 temas e o gibi no tema final.
 
+### 1.3 Alterações preparadas na cópia de trabalho
+
+- Seleção local de matérias por tentativa, protegida pela senha existente.
+- Certificado com matérias na tela e em segunda página do PDF, com recuperação de
+  registros anteriores.
+- A aplicação à pasta original e a geração do APK aguardam acesso de gravação e JDK 17.
+
 ### 1.3 Qualidade
 
 - Testes unitários (JVM): engine da trilha, validação da config real (17/33/24), CPF — **passando**.
@@ -130,3 +137,8 @@ anterior até nova emissão. O aplicativo mantém um único login e progresso lo
   - E2E: login com hash OK (admin → teste123 → admin, texto simples ausente do
     banco); emissão de certificado gravou codigo/nome/data/temas no banco.
   - Testes unitários (`HashSenhaTest`, 6 casos) e build: passando.
+- **07/12/2026** - Itens 2.5 preparados em cópia do projeto. Compilação Kotlin e
+  22 testes JVM de trilha/CPF passaram. Build completo bloqueado pelo JDK 17
+  inacessível à sessão e incompatibilidade do JDK 25 disponível com o ambiente.
+  Não houve teste de interface em emulador nesta sessão. A pasta original recusou
+  gravação e precisa receber as alterações após acesso ser restabelecido.

@@ -18,7 +18,9 @@ data class ProgressoTrilha(
     @SerializedName("total_questoes") val totalQuestoes: Int = 0,
     val percentual: Double = 0.0,
     val aprovado: Boolean = false,
-    val certificado: Certificado? = null
+    val certificado: Certificado? = null,
+    @SerializedName("temas_selecionados") val temasSelecionados: List<String>? = null,
+    @SerializedName("certificado_da_tentativa") val certificadoDaTentativa: Boolean = true
 ) {
     companion object {
         const val VERSAO_ATUAL = 1
@@ -55,7 +57,8 @@ data class Certificado(
     val cpf: String = "",
     val percentual: Double = 0.0,
     val acertos: Int = 0,
-    @SerializedName("total_questoes") val totalQuestoes: Int = 0
+    @SerializedName("total_questoes") val totalQuestoes: Int = 0,
+    val temas: List<String>? = null
 )
 
 /** Resultado agregado dos temas da trilha. */

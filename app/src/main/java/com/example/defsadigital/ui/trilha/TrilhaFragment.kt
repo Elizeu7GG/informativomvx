@@ -117,7 +117,6 @@ class TrilhaFragment : Fragment() {
 
         ContentRepository.carregarDados(requireContext())
         val cfg = ContentRepository.getTrilhaConfig()
-        config = cfg
         if (cfg == null) {
             mostrarErroConfig()
             return
@@ -127,7 +126,8 @@ class TrilhaFragment : Fragment() {
         repositorio = repo
         val carregado = repo.carregar(cfg, ProgressoTrilhaRepository.EMAIL_PADRAO)
         estado = carregado
-        mostrarResultado = TrilhaEngine.trilhaConcluida(carregado, cfg)
+        config = cfg.paraTemas(carregado.temasSelecionados)
+        mostrarResultado = TrilhaEngine.trilhaConcluida(carregado, config!!)
 
         val colaborador = carregado.colaborador
         val identificado = !colaborador?.nome.isNullOrBlank() && Cpf.valido(colaborador?.cpf)
@@ -483,7 +483,7 @@ class TrilhaFragment : Fragment() {
 
         binding.buttonCertificado.isVisible = resultado.aprovado
         binding.buttonCertificado.text = getString(
-            if (estadoAtual.certificado != null) {
+            if (estadoAtual.certificado != null && estadoAtual.certificadoDaTentativa) {
                 R.string.trilha_abrir_certificado
             } else {
                 R.string.trilha_emitir_certificado
@@ -646,7 +646,7 @@ class TrilhaFragment : Fragment() {
         val resultado = TrilhaEngine.resultado(estadoAtual, cfg)
         if (!resultado.aprovado) return
 
-        if (estadoAtual.certificado != null) {
+        if (estadoAtual.certificado != null && estadoAtual.certificadoDaTentativa) {
             findNavController().navigate(R.id.nav_certificado)
             return
         }
@@ -662,7 +662,10 @@ class TrilhaFragment : Fragment() {
             nome = nome,
             codigo = gerarCodigoCertificado(),
             dataIso = dataIso,
-            cpf = cpf
+            cpf = cpf,
+            temas = cfg.ordem.map { chave ->
+                ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
+            }
         )
         estado = novo
         repositorio?.salvarSincrono(novo)
@@ -697,10 +700,7 @@ class TrilhaFragment : Fragment() {
             .setPositiveButton(R.string.trilha_reiniciar) { _, _ ->
                 estado = repositorio?.resetar(estadoAtual, cfg)
                     ?: TrilhaEngine.reiniciar(estadoAtual, cfg)
-                mostrarResultado = false
-                bloquearAutoAvanco = false
-                render()
-                binding.scrollTrilha.smoothScrollTo(0, 0)
+                irParaInicio()
             }
             .setNegativeButton(R.string.trilha_cancelar, null)
             .show()

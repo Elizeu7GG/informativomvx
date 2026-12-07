@@ -1,6 +1,10 @@
 package com.example.defsadigital.ui.home
 
 import android.os.Bundle
+import android.content.DialogInterface
+import android.text.InputType
+import android.widget.EditText
+import android.widget.Toast
 import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +19,8 @@ import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.Cursos
+import com.example.defsadigital.Credenciais
+import com.example.defsadigital.trilha.Colaborador
 import com.example.defsadigital.R
 import com.example.defsadigital.databinding.FragmentContentBinding
 import com.example.defsadigital.trilha.ProgressoTrilha
@@ -165,14 +171,15 @@ class ContentFragment : Fragment() {
         } else {
             val repositorio = ProgressoTrilhaRepository(requireContext())
             val estado = repositorio.carregar(config, ProgressoTrilhaRepository.EMAIL_PADRAO)
-            val concluidos = TrilhaEngine.temasConcluidos(estado, config)
+            val configAtual = config.paraTemas(estado.temasSelecionados)
+            val concluidos = TrilhaEngine.temasConcluidos(estado, configAtual)
             val iniciou = estado.temas.values.any { tema ->
                 tema.concluido || tema.questoes.any { it.tentativas > 0 }
             }
-            val concluida = TrilhaEngine.trilhaConcluida(estado, config)
+            val concluida = TrilhaEngine.trilhaConcluida(estado, configAtual)
 
             binding.contentActions.addView(TextView(requireContext()).apply {
-                text = getString(R.string.trilha_progresso, concluidos, config.ordem.size)
+                text = getString(R.string.trilha_progresso, concluidos, configAtual.ordem.size)
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Body2)
                 setPadding(0, 0, 0, dp(10))
             })
@@ -183,7 +190,11 @@ class ContentFragment : Fragment() {
                 else -> getString(R.string.trilha_iniciar)
             }
             addAction(rotulo, outlined = false) {
-                findNavController().navigate(R.id.nav_trilha)
+                if (!iniciou && estado.temasSelecionados == null) {
+                    autenticarResponsavel(repositorio, estado, config)
+                } else {
+                    findNavController().navigate(R.id.nav_trilha)
+                }
             }
 
             if (estado.certificado != null) {
@@ -202,6 +213,75 @@ class ContentFragment : Fragment() {
         addAction(getString(R.string.relatos)) {
             findNavController().navigate(R.id.nav_relatos)
         }
+    }
+
+    private fun autenticarResponsavel(
+        repositorio: ProgressoTrilhaRepository,
+        estado: ProgressoTrilha,
+        config: TrilhaConfig
+    ) {
+        val senha = EditText(requireContext()).apply {
+            hint = "Senha do responsável"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setPadding(dp(20), dp(8), dp(20), dp(8))
+        }
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Preparar avaliação")
+            .setMessage("O responsável deve confirmar a senha para escolher as matérias.")
+            .setView(senha)
+            .setPositiveButton("Continuar", null)
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .create()
+        dialogo.setOnShowListener {
+            dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                if (!Credenciais.confere(requireContext(), senha.text.toString())) {
+                    senha.error = "Senha incorreta."
+                } else {
+                    dialogo.dismiss()
+                    escolherMaterias(repositorio, estado, config)
+                }
+            }
+        }
+        dialogo.show()
+    }
+
+    private fun escolherMaterias(
+        repositorio: ProgressoTrilhaRepository,
+        estado: ProgressoTrilha,
+        config: TrilhaConfig
+    ) {
+        val selecionados = BooleanArray(config.ordem.size) { true }
+        val nomes = config.ordem.map { chave ->
+            ContentRepository.getConteudoPorChave(chave)?.titulo ?: chave
+        }.toTypedArray()
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Matérias da avaliação")
+            .setMultiChoiceItems(nomes, selecionados) { _, indice, marcado ->
+                selecionados[indice] = marcado
+            }
+            .setPositiveButton("Iniciar", null)
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .create()
+        dialogo.setOnShowListener {
+            dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val temas = config.ordem.filterIndexed { indice, _ -> selecionados[indice] }
+                if (temas.isEmpty()) {
+                    Toast.makeText(requireContext(), "Selecione pelo menos uma matéria.", Toast.LENGTH_LONG).show()
+                } else {
+                    val nova = estado.copy(
+                        colaborador = Colaborador(email = ProgressoTrilhaRepository.EMAIL_PADRAO),
+                        temaAtual = 0,
+                        temas = emptyMap(),
+                        temasSelecionados = temas,
+                        certificadoDaTentativa = false
+                    )
+                    repositorio.salvarSincrono(TrilhaEngine.normalizar(nova, config.paraTemas(temas)))
+                    dialogo.dismiss()
+                    findNavController().navigate(R.id.nav_trilha)
+                }
+            }
+        }
+        dialogo.show()
     }
 
     private fun confirmarReset(

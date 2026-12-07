@@ -22,4 +22,14 @@ class CertificadosRepository(context: Context) {
             arrayOf(codigo, nome, data, temas)
         )
     }
+    fun buscarTemas(codigo: String): List<String>? {
+        db.readableDatabase.rawQuery(
+            "SELECT temas FROM certificados_emitidos WHERE codigo = ?",
+            arrayOf(codigo)
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) return null
+            return cursor.getString(0).split("; ").filter { it.isNotBlank() }
+        }
+    }
+
 }

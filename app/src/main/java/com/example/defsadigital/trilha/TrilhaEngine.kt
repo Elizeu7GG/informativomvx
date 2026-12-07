@@ -175,7 +175,8 @@ object TrilhaEngine {
             versao = ProgressoTrilha.VERSAO_ATUAL,
             colaborador = estado.colaborador,
             temaAtual = 0,
-            certificado = estado.certificado
+            certificado = estado.certificado,
+            certificadoDaTentativa = false
         )
         return normalizar(zerado, config)
     }
@@ -190,12 +191,13 @@ object TrilhaEngine {
         nome: String,
         codigo: String,
         dataIso: String,
-        cpf: String = ""
+        cpf: String = "",
+        temas: List<String>? = null
     ): ProgressoTrilha {
         val resultado = resultado(estado, config)
         if (!resultado.aprovado) return estado
         val existente = estado.certificado
-        if (existente != null && existente.percentual >= resultado.percentual) return estado
+        if (estado.certificadoDaTentativa && existente != null && existente.percentual >= resultado.percentual) return estado
 
         val certificado = Certificado(
             codigo = codigo,
@@ -204,9 +206,10 @@ object TrilhaEngine {
             cpf = cpf,
             percentual = resultado.percentual,
             acertos = resultado.acertos,
-            totalQuestoes = resultado.total
+            totalQuestoes = resultado.total,
+            temas = temas
         )
-        return recalcular(estado.copy(certificado = certificado), config)
+        return recalcular(estado.copy(certificado = certificado, certificadoDaTentativa = true), config)
     }
 
     private fun contaComoAcerto(questao: QuestaoProgresso, config: TrilhaConfig): Boolean {

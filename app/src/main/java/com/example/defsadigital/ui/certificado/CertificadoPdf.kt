@@ -12,7 +12,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
-import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
 import com.example.defsadigital.trilha.Certificado
 import com.example.defsadigital.trilha.Cpf
@@ -36,14 +35,20 @@ object CertificadoPdf {
     private val textoEscuro = Color.rgb(27, 42, 65)
     private val cinza = Color.rgb(85, 95, 110)
 
-    fun gerar(context: Context, certificado: Certificado, email: String): Uri {
+    fun gerar(context: Context, certificado: Certificado, email: String, temas: List<String>): Uri {
         val documento = PdfDocument()
         try {
             val pagina = documento.startPage(
                 PdfDocument.PageInfo.Builder(LARGURA, ALTURA, 1).create()
             )
-            desenhar(pagina.canvas, certificado, email)
+            desenhar(pagina.canvas, certificado, email, temas.size)
             documento.finishPage(pagina)
+
+            val verso = documento.startPage(
+                PdfDocument.PageInfo.Builder(LARGURA, ALTURA, 2).create()
+            )
+            desenharVerso(verso.canvas, certificado, temas)
+            documento.finishPage(verso)
 
             val diretorio = File(context.cacheDir, "certificados").apply { mkdirs() }
             val codigoSeguro = certificado.codigo.replace(Regex("[^A-Za-z0-9-]"), "-")
@@ -79,7 +84,7 @@ object CertificadoPdf {
         context.startActivity(chooser)
     }
 
-    private fun desenhar(canvas: Canvas, certificado: Certificado, email: String) {
+    private fun desenhar(canvas: Canvas, certificado: Certificado, email: String, quantidadeTemas: Int) {
         canvas.drawColor(Color.WHITE)
 
         val borda = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -177,12 +182,7 @@ object CertificadoPdf {
         var y = 318f
         canvas.drawText("Trilha de Integração e Reintegração em Segurança da Informação", esquerda, y, detalhesNegrito)
         y += 18f
-        val config = ContentRepository.getTrilhaConfig()
-        val carga = if (config != null) {
-            "Carga: ${config.ordem.size} temas / ${config.totalQuestoes} questões"
-        } else {
-            "Carga: ${certificado.totalQuestoes} questões"
-        }
+        val carga = "Carga: $quantidadeTemas temas / ${certificado.totalQuestoes} questões"
         canvas.drawText(carga, esquerda, y, detalhes)
         y += 18f
         canvas.drawText(
@@ -210,6 +210,43 @@ object CertificadoPdf {
             540f,
             rodape
         )
+    }
+
+    private fun desenharVerso(canvas: Canvas, certificado: Certificado, temas: List<String>) {
+        canvas.drawColor(Color.WHITE)
+        val borda = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.5f
+            color = dourado
+        }
+        canvas.drawRect(MARGEM, MARGEM, LARGURA - MARGEM, ALTURA - MARGEM, borda)
+
+        val titulo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            textSize = 20f
+            color = azul
+        }
+        centralizar(canvas, "CONTEÚDO ESTUDADO", 76f, titulo)
+
+        val texto = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            textSize = 12f
+            color = textoEscuro
+        }
+        val lista = temas.mapIndexed { index, tema -> "${index + 1}. $tema" }.joinToString("\n")
+        val layout = StaticLayout.Builder.obtain(lista, 0, lista.length, texto, 690)
+            .setLineSpacing(5f, 1f)
+            .build()
+        canvas.save()
+        canvas.translate(76f, 112f)
+        layout.draw(canvas)
+        canvas.restore()
+
+        val rodape = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 10f
+            color = cinza
+        }
+        centralizar(canvas, "Certificado ${certificado.codigo}", 552f, rodape)
     }
 
     private fun centralizar(canvas: Canvas, texto: String, y: Float, paint: Paint) {

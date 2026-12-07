@@ -37,7 +37,7 @@ class ProgressoTrilhaRepository(context: Context) {
         } else {
             salvo
         }
-        return TrilhaEngine.normalizar(estado, config)
+        return TrilhaEngine.normalizar(estado, config.paraTemas(estado.temasSelecionados))
     }
 
     /** Gravacao normal (assincrona). */

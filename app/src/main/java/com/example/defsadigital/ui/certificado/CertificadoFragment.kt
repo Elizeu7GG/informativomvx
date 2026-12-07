@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
 import com.example.defsadigital.databinding.FragmentCertificadoBinding
+import com.example.defsadigital.db.CertificadosRepository
 import com.example.defsadigital.trilha.Certificado
 import com.example.defsadigital.trilha.Cpf
 import com.example.defsadigital.trilha.ProgressoTrilha
@@ -55,17 +56,20 @@ class CertificadoFragment : Fragment() {
         }
 
         mostrarCertificado(certificado, carregado)
+        val temas = temasDoCertificado(certificado, config.ordem)
         binding.textCarga.text = getString(
             R.string.certificado_carga,
-            config.ordem.size,
-            config.totalQuestoes
+            temas.size,
+            certificado.totalQuestoes
         )
+        binding.textTemas.text = temas.joinToString("\n") { "• $it" }
         binding.buttonCompartilhar.setOnClickListener { compartilhar(certificado) }
         binding.buttonVoltar.setOnClickListener { voltarAoInicio() }
     }
 
     private fun mostrarCertificado(certificado: Certificado, estado: ProgressoTrilha) {
         binding.cardCertificado.isVisible = true
+        binding.cardVerso.isVisible = true
         binding.cardIndisponivel.isVisible = false
         binding.buttonCompartilhar.isVisible = true
 
@@ -99,6 +103,7 @@ class CertificadoFragment : Fragment() {
 
     private fun mostrarIndisponivel() {
         binding.cardCertificado.isVisible = false
+        binding.cardVerso.isVisible = false
         binding.cardIndisponivel.isVisible = true
         binding.buttonCompartilhar.isVisible = false
         binding.buttonVoltar.setOnClickListener { voltarAoInicio() }
@@ -108,7 +113,10 @@ class CertificadoFragment : Fragment() {
         val estadoAtual = estado
         val email = estadoAtual?.colaborador?.email ?: ProgressoTrilhaRepository.EMAIL_PADRAO
         try {
-            val uri = CertificadoPdf.gerar(requireContext(), certificado, email)
+            val ordem = ContentRepository.getTrilhaConfig()?.ordem.orEmpty()
+            val uri = CertificadoPdf.gerar(
+                requireContext(), certificado, email, temasDoCertificado(certificado, ordem)
+            )
             CertificadoPdf.compartilhar(requireContext(), uri)
         } catch (e: Exception) {
             Snackbar.make(
@@ -117,6 +125,12 @@ class CertificadoFragment : Fragment() {
                 Snackbar.LENGTH_LONG
             ).show()
         }
+    }
+
+    private fun temasDoCertificado(certificado: Certificado, ordem: List<String>): List<String> {
+        return certificado.temas
+            ?: CertificadosRepository(requireContext()).buscarTemas(certificado.codigo)
+            ?: ordem.map { ContentRepository.getConteudoPorChave(it)?.titulo ?: it }
     }
 
     private fun voltarAoInicio() {

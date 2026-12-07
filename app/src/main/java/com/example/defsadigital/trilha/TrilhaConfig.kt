@@ -31,6 +31,13 @@ data class TrilhaConfig(
 
     fun indicesDoTema(chave: String): List<Int> = questoesPorTema[chave].orEmpty()
 
+    fun paraTemas(selecionados: List<String>?): TrilhaConfig {
+        if (selecionados == null) return this
+        val escolhidos = ordem.filter { it in selecionados }
+        require(escolhidos.isNotEmpty()) { "Selecione ao menos uma matéria válida." }
+        return copy(ordem = escolhidos)
+    }
+
     companion object {
         const val VERSAO_ATUAL = 1
 
