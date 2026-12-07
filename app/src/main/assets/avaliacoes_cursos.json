@@ -1,0 +1,122 @@
+{
+  "pua": [
+    {"pergunta":"Quando é permitido consultar o cadastro de um cliente?","opcoes":["Quando há uma necessidade de trabalho legítima e documentada","Quando um colega pede por mensagem informal","Quando há curiosidade sobre o cadastro"],"resposta_correta":0},
+    {"pergunta":"Você precisa compartilhar dados de um cliente com outro setor. O que deve verificar?","opcoes":["Se pode usar seu e-mail pessoal","Se o acesso é necessário para um atendimento autorizado","Se a planilha pode ser enviada para todos do setor"],"resposta_correta":1},
+    {"pergunta":"Quando se deve executar uma alteração em um roteador da empresa?","opcoes":["Assim que identificar uma melhoria","Quando o equipamento estiver com pouco tráfego","Em janela aprovada ou seguindo procedimento documentado"],"resposta_correta":2},
+    {"pergunta":"Para que podem ser usadas ferramentas de diagnóstico de rede?","opcoes":["Para atividades oficiais autorizadas pela gestão de redes","Para qualquer teste feito fora do expediente","Para verificar sistemas de outros setores por iniciativa própria"],"resposta_correta":0},
+    {"pergunta":"Que programas podem ser instalados em estações corporativas?","opcoes":["Qualquer programa gratuito","Programas homologados pela TI","Programas recomendados por um fabricante, sem aprovação interna"],"resposta_correta":1},
+    {"pergunta":"Um colega solicita sua senha do CRM para agilizar um atendimento. O que fazer?","opcoes":["Emprestar a senha até o fim do atendimento","Pedir que use a conta de outro colega","Manter a senha em sigilo e orientar o uso de acesso autorizado"],"resposta_correta":2}
+  ],
+  "lgpd_corp": [
+    {"pergunta":"Qual destes dados pode identificar um cliente?","opcoes":["O CPF do cliente","O total anônimo de atendimentos no mês","O endereço de uma loja publicado no site"],"resposta_correta":0},
+    {"pergunta":"O que significa usar dados com finalidade definida?","opcoes":["Consultar todos os dados que o sistema exibe","Usar os dados para um propósito específico e legítimo do trabalho","Reutilizar cadastros para qualquer tarefa interna"],"resposta_correta":1},
+    {"pergunta":"Para confirmar o nome do cliente, que dados você deve consultar?","opcoes":["Nome, faturas e histórico de pagamento","Todo o cadastro para evitar uma nova consulta","Somente os dados necessários para confirmar o nome"],"resposta_correta":2},
+    {"pergunta":"Como proteger os dados exibidos ao se afastar do computador?","opcoes":["Bloquear a tela","Apenas minimizar a janela","Abaixar o brilho da tela"],"resposta_correta":0},
+    {"pergunta":"Você enviou dados de clientes ao destinatário errado. O que fazer?","opcoes":["Aguardar a confirmação de que o arquivo foi aberto","Comunicar imediatamente a equipe de Segurança da Informação ou seu gestor","Apagar a mensagem da pasta de enviados e aguardar"],"resposta_correta":1},
+    {"pergunta":"Qual situação reúne dados pessoais que exigem proteção?","opcoes":["Uma tabela com totais anônimos de chamados","Uma lista pública de endereços das lojas da empresa","Um relatório com faturas e histórico de pagamento de clientes identificados"],"resposta_correta":2}
+  ],
+  "dados_corp": [
+    {"pergunta":"Para que serve classificar uma informação?","opcoes":["Para aplicar proteção conforme sua sensibilidade e impacto","Para ordenar documentos pela data de criação","Para identificar apenas o formato de arquivo"],"resposta_correta":0},
+    {"pergunta":"Qual exemplo se encaixa na classificação Pública?","opcoes":["Uma lista de CPFs de clientes","Uma campanha já divulgada no site oficial","Um manual de uso exclusivo dos funcionários"],"resposta_correta":1},
+    {"pergunta":"Qual é um exemplo de informação de Uso Interno?","opcoes":["Um anúncio publicado no site da empresa","Os dados bancários de um cliente","Um procedimento destinado aos colaboradores de um departamento"],"resposta_correta":2},
+    {"pergunta":"Como deve ser tratado um relatório marcado como Confidencial?","opcoes":["Com acesso restrito a pessoas autorizadas","Com acesso livre para qualquer colaborador","Como público, desde que seja enviado em PDF"],"resposta_correta":0},
+    {"pergunta":"Se você desconhece a classificação de um documento, qual é a conduta correta?","opcoes":["Compartilhar com colegas até alguém atribuir uma classificação","Tratá-lo como confidencial e consultar o gestor ou Segurança da Informação","Considerá-lo público se não houver etiqueta"],"resposta_correta":1},
+    {"pergunta":"Como deve ser enviado um arquivo confidencial quando o envio é autorizado?","opcoes":["Por e-mail pessoal","Por link público de compartilhamento","Por canal corporativo aprovado que proteja o conteúdo"],"resposta_correta":2}
+  ],
+  "triade_seguranca": [
+    {"pergunta":"Quais são os três pilares da tríade CID?","opcoes":["Confidencialidade, integridade e disponibilidade","Controle, identificação e documentação","Conformidade, investigação e descarte"],"resposta_correta":0},
+    {"pergunta":"Qual pilar restringe a leitura aos usuários autorizados?","opcoes":["Disponibilidade","Confidencialidade","Integridade"],"resposta_correta":1},
+    {"pergunta":"Qual pilar é violado quando o valor de um boleto é alterado indevidamente?","opcoes":["Disponibilidade","Confidencialidade","Integridade"],"resposta_correta":2},
+    {"pergunta":"Qual pilar é afetado quando o CRM fica fora do ar durante o atendimento?","opcoes":["Disponibilidade","Integridade","Confidencialidade"],"resposta_correta":0},
+    {"pergunta":"Qual pilar é afetado se um relatório correto e acessível vaza para terceiros?","opcoes":["Integridade","Confidencialidade","Disponibilidade"],"resposta_correta":1},
+    {"pergunta":"Qual medida protege principalmente a integridade de um arquivo?","opcoes":["Ampliar o horário de acesso ao arquivo","Restringir a visualização a um grupo","Verificar se o arquivo foi alterado sem autorização"],"resposta_correta":2}
+  ],
+  "lei_12737": [
+    {"pergunta":"Qual é o assunto principal abordado neste tópico?","opcoes":["Invasão de dispositivo informático sem autorização","Guarda de contratos em papel","Descumprimento de prazos de atendimento"],"resposta_correta":0},
+    {"pergunta":"Qual cenário ilustra o tema estudado?","opcoes":["Um titular abre seus próprios arquivos","Uma pessoa acessa sem autorização o computador de outra para copiar arquivos","A TI acessa um equipamento dentro da autorização de suporte"],"resposta_correta":1},
+    {"pergunta":"Que objetivos aparecem nos exemplos do tópico?","opcoes":["Atualizar programas com autorização","Acompanhar indicadores de atendimento","Obter, alterar ou destruir dados sem autorização"],"resposta_correta":2},
+    {"pergunta":"Que dispositivos aparecem como exemplos no material?","opcoes":["Celulares, computadores e tablets","Exclusivamente servidores de data center","Somente telefones fixos"],"resposta_correta":0},
+    {"pergunta":"Nos exemplos estudados, o fato de o dispositivo estar fora da internet elimina a relevância do acesso sem autorização?","opcoes":["Sim, a rede precisa ser pública","Não, o material também trata de dispositivos desconectados","Sim, a conexão é sempre indispensável"],"resposta_correta":1},
+    {"pergunta":"Qual registro é mencionado no material para documentar uma ocorrência de invasão?","opcoes":["Inventário de equipamentos","Ordem de compra","Boletim de Ocorrência"],"resposta_correta":2}
+  ],
+  "iso_27000": [
+    {"pergunta":"Qual é o foco da família ISO/IEC 27000?","opcoes":["Gestão da segurança da informação","Emissão de faturas de clientes","Padronização de endereços de rede"],"resposta_correta":0},
+    {"pergunta":"O que significa SGSI?","opcoes":["Sistema Geral de Suporte Interno","Sistema de Gestão de Segurança da Informação","Serviço de Gestão de Sinais de Internet"],"resposta_correta":1},
+    {"pergunta":"Qual norma especifica requisitos para um SGSI?","opcoes":["ISO/IEC 27002","ISO/IEC 27000, por ser o nome da família","ISO/IEC 27001"],"resposta_correta":2},
+    {"pergunta":"Qual norma é apresentada como guia de controles e boas práticas?","opcoes":["ISO/IEC 27002","ISO/IEC 27001","O contrato de prestação de suporte"],"resposta_correta":0},
+    {"pergunta":"Qual benefício é associado a um SGSI neste curso?","opcoes":["Eliminar a necessidade de rever controles","Gerenciar riscos de segurança de maneira estruturada","Substituir as responsabilidades de segurança dos colaboradores"],"resposta_correta":1},
+    {"pergunta":"Depois de implementar os controles, qual prática combina com a abordagem descrita?","opcoes":["Manter os controles fixos por tempo indeterminado","Avaliar somente quando um cliente reclamar","Monitorar os resultados e melhorar o sistema continuamente"],"resposta_correta":2}
+  ],
+  "ameacas_corp": [
+    {"pergunta":"O que distingue o phishing direcionado?","opcoes":["Ele personaliza a mensagem para a pessoa ou equipe visada","Ele ocorre exclusivamente por telefone","Ele sempre vem de um endereço interno legítimo"],"resposta_correta":0},
+    {"pergunta":"O que é vishing?","opcoes":["Envio de arquivo por e-mail","Tentativa de golpe por chamada de voz","Uma autenticação por biometria"],"resposta_correta":1},
+    {"pergunta":"Uma ligação urgente pede para pular a verificação de identidade. Como agir?","opcoes":["Aceitar se o interlocutor souber o nome do cliente","Pedir que envie o pedido por mensagem e executá-lo","Seguir o procedimento de verificação mesmo sob pressão"],"resposta_correta":2},
+    {"pergunta":"Um e-mail ameaça bloquear a conta se você não agir imediatamente. Como interpretar?","opcoes":["Como sinal de alerta que exige verificação","Como prova de que a mensagem veio da TI","Como motivo para clicar antes que o prazo termine"],"resposta_correta":0},
+    {"pergunta":"O nome exibido de um remetente é conhecido. O que ainda deve ser conferido?","opcoes":["Apenas o assunto da mensagem","O endereço completo do remetente","Apenas a assinatura no rodapé"],"resposta_correta":1},
+    {"pergunta":"O que fazer ao identificar um possível phishing?","opcoes":["Responder pedindo confirmação ao remetente","Abrir o anexo para reunir evidências","Usar o recurso oficial para reportar a mensagem"],"resposta_correta":2}
+  ],
+  "malware_corp": [
+    {"pergunta":"Qual efeito caracteriza o ransomware apresentado no curso?","opcoes":["Arquivos ficam inacessíveis e é exigido um resgate","O sistema pede uma atualização regular","O navegador bloqueia um anúncio"],"resposta_correta":0},
+    {"pergunta":"Por que pagar um resgate não resolve com segurança o incidente?","opcoes":["Porque o antivírus sempre recupera todos os arquivos","Porque o pagamento não garante a recuperação dos dados","Porque o incidente só afeta arquivos temporários"],"resposta_correta":1},
+    {"pergunta":"O que um keylogger pode capturar?","opcoes":["Somente a velocidade de conexão","Somente a lista de programas instalados","O que é digitado, inclusive senhas"],"resposta_correta":2},
+    {"pergunta":"Qual situação pode introduzir malware em uma estação de trabalho?","opcoes":["Conectar um pendrive de origem desconhecida","Atualizar o sistema pelo canal oficial","Instalar um aplicativo aprovado pela TI"],"resposta_correta":0},
+    {"pergunta":"Qual prática reduz o risco de infecção?","opcoes":["Adiar atualizações até aparecer um incidente","Manter o sistema e o antivírus atualizados","Desativar o antivírus para abrir anexos"],"resposta_correta":1},
+    {"pergunta":"O computador passou a exibir pop-ups incomuns e arquivos estranhos. O que fazer?","opcoes":["Continuar trabalhando até o fim do expediente","Transferir os arquivos suspeitos para outro computador","Desconectar a máquina da rede e avisar a TI imediatamente"],"resposta_correta":2}
+  ],
+  "email_corp": [
+    {"pergunta":"O que verificar antes de confiar no remetente de um e-mail?","opcoes":["O endereço completo, incluindo o domínio","Somente a foto do perfil","Somente o nome de exibição"],"resposta_correta":0},
+    {"pergunta":"O texto de um link mostra o portal oficial, mas o destino é outro domínio. Como agir?","opcoes":["Abrir se o assunto for urgente","Evitar clicar e verificar a mensagem pelos canais internos","Abrir se a mensagem estiver bem formatada"],"resposta_correta":1},
+    {"pergunta":"Você recebeu um anexo inesperado de um remetente conhecido. O que fazer?","opcoes":["Abrir primeiro no celular","Responder ao mesmo e-mail e abrir enquanto aguarda","Confirmar a origem por outro canal antes de abrir"],"resposta_correta":2},
+    {"pergunta":"Qual é a função do botão Reportar Phishing?","opcoes":["Alertar a equipe responsável sobre a mensagem suspeita","Responder ao remetente informando que você desconfiou","Validar se os links na mensagem funcionam"],"resposta_correta":0},
+    {"pergunta":"O que conferir antes de enviar um e-mail com informações autorizadas de clientes?","opcoes":["Somente o tamanho do anexo","A lista de destinatários, inclusive os preenchidos automaticamente","Apenas se a mensagem contém assinatura"],"resposta_correta":1},
+    {"pergunta":"Qual medida ajuda a proteger a conta de e-mail se a senha for descoberta?","opcoes":["Usar a mesma senha em dois serviços","Organizar as mensagens em pastas","Ativar a autenticação multifator"],"resposta_correta":2}
+  ],
+  "senhas_corp": [
+    {"pergunta":"Qual é o comprimento mínimo informado no curso?","opcoes":["12 caracteres","6 caracteres","8 caracteres"],"resposta_correta":0},
+    {"pergunta":"Qual composição segue a política descrita no tópico?","opcoes":["Apenas letras minúsculas","Letras maiúsculas, minúsculas, números e símbolos","Apenas números"],"resposta_correta":1},
+    {"pergunta":"Como escolher senhas para e-mail corporativo e CRM?","opcoes":["Reutilizar a mesma senha nos dois","Usar a senha de uma rede social nos dois","Usar senhas diferentes para cada serviço"],"resposta_correta":2},
+    {"pergunta":"Que informação deve ficar fora da senha?","opcoes":["Datas de aniversário e nomes familiares","Símbolos","Letras maiúsculas"],"resposta_correta":0},
+    {"pergunta":"O que é um segundo fator de autenticação?","opcoes":["Uma segunda cópia da mesma senha","Um código do autenticador ou outra verificação independente da senha","O endereço do sistema digitado duas vezes"],"resposta_correta":1},
+    {"pergunta":"Em quais serviços o material indica MFA obrigatório?","opcoes":["Somente em redes sociais","Apenas nos dispositivos pessoais","Nos sistemas críticos, incluindo e-mail e VPN"],"resposta_correta":2}
+  ],
+  "redes_corp": [
+    {"pergunta":"O que deve ser feito antes de acessar um sistema interno em Wi-Fi público?","opcoes":["Conectar a VPN corporativa","Abrir o sistema e só ligar a VPN se houver erro","Usar o Wi-Fi público apenas com uma senha forte"],"resposta_correta":0},
+    {"pergunta":"Qual é a função da VPN corporativa?","opcoes":["Substituir a senha dos sistemas internos","Criar um túnel criptografado até a rede corporativa","Tornar qualquer site visitado automaticamente confiável"],"resposta_correta":1},
+    {"pergunta":"Qual é um risco de uma rede Wi-Fi pública com nome parecido com o de um local conhecido?","opcoes":["A rede garante que a conexão é corporativa","A rede muda o idioma do navegador","Ela pode ser uma rede falsa que tenta capturar dados"],"resposta_correta":2},
+    {"pergunta":"O que fazer se a VPN não conectar?","opcoes":["Procurar o Help Desk antes de acessar os sistemas sem proteção","Acessar os sistemas pelo modo anônimo","Compartilhar credenciais com um colega para contornar o problema"],"resposta_correta":0},
+    {"pergunta":"Até quando a VPN deve ficar ativa durante o trabalho remoto?","opcoes":["Até abrir o primeiro sistema","Durante todo o período de trabalho remoto","Somente ao enviar arquivos"],"resposta_correta":1},
+    {"pergunta":"Qual situação exige VPN conforme a política apresentada?","opcoes":["Somente o acesso feito em aeroportos","Somente o acesso fora do país","Qualquer acesso remoto a recursos corporativos"],"resposta_correta":2}
+  ],
+  "byod_corp": [
+    {"pergunta":"Qual proteção é obrigatória no aparelho pessoal usado para trabalhar?","opcoes":["Bloqueio de tela forte","Apenas ocultar as notificações","Deixar a tela permanentemente desbloqueada"],"resposta_correta":0},
+    {"pergunta":"Por que atualizar o sistema e os aplicativos do aparelho?","opcoes":["Para alterar seu endereço na rede","Para receber correções de segurança","Para dispensar o bloqueio de tela"],"resposta_correta":1},
+    {"pergunta":"De onde devem vir os aplicativos instalados?","opcoes":["De arquivos recebidos em grupos de mensagens","De sites que oferecem versões modificadas","Das lojas oficiais da plataforma"],"resposta_correta":2},
+    {"pergunta":"Qual o efeito de root ou jailbreak nas proteções do aparelho?","opcoes":["Remove camadas importantes de segurança","Substitui o bloqueio da tela","Garante atualizações oficiais mais rápidas"],"resposta_correta":0},
+    {"pergunta":"Qual rede um dispositivo pessoal deve usar no escritório sem autorização especial?","opcoes":["A rede interna corporativa","A rede de convidados","Qualquer rede aberta encontrada"],"resposta_correta":1},
+    {"pergunta":"Em caso de perda ou roubo do dispositivo, o que fazer primeiro?","opcoes":["Esperar que alguém devolva o aparelho","Aguardar o expediente seguinte para trocar a senha","Avisar imediatamente a TI ou o Help Desk"],"resposta_correta":2}
+  ],
+  "seguranca_fisica": [
+    {"pergunta":"Uma pessoa desconhecida tenta passar junto com você por uma porta controlada. O que fazer?","opcoes":["Pedir que use seu próprio acesso ou orientá-la a ir à recepção","Segurar a porta se ela vestir uniforme","Emprestar seu crachá"],"resposta_correta":0},
+    {"pergunta":"Como devem circular visitantes em áreas restritas?","opcoes":["Livremente se estiverem usando uniforme","Identificados e acompanhados por um responsável","Apenas guiados por placas"],"resposta_correta":1},
+    {"pergunta":"Ao se afastar por um minuto, o que fazer com o computador?","opcoes":["Reduzir o brilho","Fechar apenas o documento em uso","Bloquear a tela"],"resposta_correta":2},
+    {"pergunta":"Onde guardar documentos sensíveis ao fim do expediente?","opcoes":["Em gavetas trancadas","Sobre a mesa, virados para baixo","Na bandeja da impressora"],"resposta_correta":0},
+    {"pergunta":"Como descartar documentos confidenciais?","opcoes":["Na lixeira comum","Em fragmentadoras ou recipientes próprios para descarte seguro","Em caixas de papel abertas em áreas comuns"],"resposta_correta":1},
+    {"pergunta":"Qual é a conduta recomendada para transportar um notebook corporativo?","opcoes":["Deixá-lo visível dentro do carro por poucos minutos","Afastar-se dele se o local estiver movimentado","Manter o equipamento com você em locais públicos"],"resposta_correta":2}
+  ],
+  "backup_corp": [
+    {"pergunta":"Onde guardar um arquivo importante para a operação?","opcoes":["Em um repositório corporativo centralizado","Apenas na área de trabalho local","Apenas em um pendrive pessoal"],"resposta_correta":0},
+    {"pergunta":"Qual local é citado como incluído no backup?","opcoes":["Downloads locais","OneDrive corporativo","Disco externo pessoal"],"resposta_correta":1},
+    {"pergunta":"Qual local é citado como inadequado para a única cópia?","opcoes":["Biblioteca de documentos do SharePoint","Servidor de arquivos da área","Pasta Downloads do computador"],"resposta_correta":2},
+    {"pergunta":"Por que evitar guardar a única cópia apenas no computador local?","opcoes":["Uma falha do disco pode causar perda sem cópia de recuperação","Arquivos locais não podem ser editados","Arquivos locais são automaticamente apagados ao reiniciar"],"resposta_correta":0},
+    {"pergunta":"Qual prática favorece a recuperação de arquivos após um incidente?","opcoes":["Concentrar todas as cópias no mesmo notebook","Salvar os arquivos de trabalho nos repositórios corporativos cobertos pelo backup","Criar atalhos locais para os documentos sem copiar os arquivos"],"resposta_correta":1},
+    {"pergunta":"Qual é a contribuição do colaborador para a continuidade da operação?","opcoes":["Deixar os arquivos na área de trabalho e confiar no backup automático","Guardar versões importantes somente em mídia pessoal","Salvar os documentos nos locais indicados pela empresa"],"resposta_correta":2}
+  ],
+  "incidentes": [
+    {"pergunta":"Quando reportar uma suspeita de incidente?","opcoes":["Imediatamente, mesmo sem confirmação final","Somente após descobrir a causa","No fim do expediente"],"resposta_correta":0},
+    {"pergunta":"Você inseriu credenciais em um site que agora parece suspeito. Como agir?","opcoes":["Aguardar uma tentativa de login indevida","Comunicar imediatamente a situação pelo canal interno de emergência","Apagar o histórico do navegador e seguir trabalhando"],"resposta_correta":1},
+    {"pergunta":"Como isolar um computador com suspeita de malware segundo o tópico?","opcoes":["Fechar os aplicativos em execução","Bloquear apenas a tela","Desconectar o cabo de rede ou desativar o Wi-Fi"],"resposta_correta":2},
+    {"pergunta":"Por que o procedimento orienta a não reiniciar o equipamento isolado?","opcoes":["Para preservar possíveis evidências em memória","Para garantir que o equipamento continue sendo usado","Para que todos os aplicativos sejam atualizados"],"resposta_correta":0},
+    {"pergunta":"Qual canal o procedimento recomenda para avisar a equipe responsável em uma emergência?","opcoes":["Enviar mensagem a partir da conta possivelmente comprometida","Ligar para o ramal indicado do Help Desk ou CSIRT","Aguardar o atendimento periódico de TI"],"resposta_correta":1},
+    {"pergunta":"Quais informações ajudam no primeiro contato?","opcoes":["Apenas a marca do computador","Apenas a senha usada na última sessão","Seu nome, localização e o que aconteceu"],"resposta_correta":2}
+  ]
+}

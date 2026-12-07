@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="campanha_fechar">Fechar</string>
+    <string name="campanha_abrir">Abrir campanha de conscientização: %1$s</string>
+    <string name="campanha_setembro_amarelo_titulo">Setembro Amarelo</string>
+    <string name="campanha_setembro_amarelo_texto">Falar sobre saúde mental ajuda a criar um ambiente em que as pessoas se sintam à vontade para pedir apoio. Se um colega quiser conversar, escute com atenção, respeite a privacidade dele e evite julgamentos.\n\nPedir ajuda é legítimo. Nos momentos difíceis, conversar com alguém de confiança ou buscar apoio profissional é uma forma de cuidado.</string>
+    <string name="campanha_outubro_rosa_titulo">Outubro Rosa</string>
+    <string name="campanha_outubro_rosa_texto">O Outubro Rosa abre espaço para conversar sobre o câncer de mama e apoiar pessoas afetadas pela doença. Compartilhe informações de fontes confiáveis, respeite a privacidade das colegas e ofereça apoio sem pressionar ninguém a falar sobre sua saúde.\n\nEm caso de dúvidas sobre cuidados ou exames, converse com uma equipe de saúde.</string>
+    <string name="campanha_novembro_azul_titulo">Novembro Azul</string>
+    <string name="campanha_novembro_azul_texto">O Novembro Azul incentiva conversas sobre a saúde dos homens, incluindo a conscientização sobre o câncer de próstata. No trabalho, podemos combater o constrangimento que dificulta falar de saúde e respeitar quem precisa de tempo para se cuidar.\n\nEm caso de dúvidas sobre cuidados ou exames, busque orientação de uma equipe de saúde.</string>
+    <string name="campanha_black_friday_titulo">Black Friday</string>
+    <string name="campanha_black_friday_texto">Ofertas com prazo curto podem levar a decisões apressadas. Antes de comprar, acesse a loja pelo site ou aplicativo oficial, confira o endereço e verifique o destinatário do pagamento.\n\nDesconfie de pedidos de senha ou de códigos de confirmação por mensagem. Se uma oferta suspeita chegar ao e-mail corporativo, use o canal interno de reporte.</string>
+    <string name="campanha_feliz_natal_titulo">Feliz Natal</string>
+    <string name="campanha_feliz_natal_texto">As festas de fim de ano são uma oportunidade de agradecer a quem trabalha com a gente e acolher colegas que vivem essa época de formas diferentes.\n\nAntes de abrir um cartão virtual ou seguir um link sobre uma entrega inesperada, confira o remetente. Na dúvida, confirme por outro canal e use o recurso de reporte se a mensagem parecer suspeita.</string>
+    <string name="campanha_feliz_ano_novo_titulo">Feliz Ano Novo</string>
+    <string name="campanha_feliz_ano_novo_texto">O início do ano é uma boa ocasião para revisar hábitos de segurança. Confira se os dispositivos estão atualizados, se a autenticação multifator está ativa e se os documentos de trabalho estão nos repositórios corporativos.\n\nAo organizar seus arquivos, siga as orientações da empresa para guardar ou descartar informações confidenciais.</string>
+</resources>

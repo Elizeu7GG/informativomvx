@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --paper: #faf6e9; --card: #fffdf5; --ink: #182d2b; --muted: #445e56;
+  --green: #205950; --wash: #e2ebdf; --line: #a8b8ad; --accent: #e9a168;
+  --button: #184b44; --on-button: #fffdf6; --outline: #233c36;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #142322; --card: #1d302f; --ink: #f2f3e9; --muted: #c1d0c7;
+    --green: #a6dfc8; --wash: #273e35; --line: #637a70; --accent: #efb17c;
+    --button: #b5e4ca; --on-button: #142921; --outline: #82958b; }
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+html, body {margin: 0; height: 100%; background: var(--paper); color: var(--ink)}
+body {display: flex; flex-direction: column; font: 1rem/1.55 system-ui, sans-serif}
+.reader-tools, .nav-inner {display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; max-width: 52rem; margin: 0 auto}
+.reader-tools {padding: .4rem 1rem; flex: none; border-bottom: 1px solid var(--line)}
+.reader-tools label {display: flex; gap: .4rem; align-items: center; min-width: 0; color: var(--muted); font-size: .86rem; font-weight: 650}
+select, button, textarea {font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: .55rem}
+select, button, summary {min-height: 44px; cursor: pointer}
+select {max-width: 100%; min-width: 0; padding: .4rem .15rem .4rem .4rem}
+button {padding: .45rem .95rem; font-weight: 650}
+button:disabled {opacity: .42; cursor: default}
+:focus-visible {outline: 3px solid var(--green); outline-offset: 2px}
+main {flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; overflow-wrap: anywhere}
+main > section, .credits {width: min(100%, 52em); margin: 0 auto; padding: 1.2em 1em}
+html[data-size="1.2"] main {font-size: 1.2rem}
+html[data-size="1.4"] main {font-size: 1.4rem}
+.time {font: bold .78em/1.5 ui-monospace, monospace; color: var(--green); margin: 0 0 .6em; letter-spacing: .035em}
+h1, h3, p, dl {margin: 0 0 .75em}
+h1 {font-family: Georgia, serif; font-size: 2.1em; line-height: 1.06; letter-spacing: -.035em; max-width: 20em}
+h1:focus {outline: none}
+h3, legend, .feedback-title {font: bold 1.22em/1.28 Georgia, serif}
+.quadros {display: grid; gap: .85em; margin: 1.1em 0 1.35em}
+figure {margin: 0; min-width: 0; background: var(--card); border: 2px solid var(--outline); border-radius: .25em; overflow: hidden}
+figure img {display: block; width: 100%; height: auto; aspect-ratio: 464/246; border-bottom: 2px solid var(--outline)}
+figcaption {padding: .7em .9em .8em; font-size: 1.04em; line-height: 1.38}
+figcaption b {display: block; color: var(--green); font: bold .76em/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .045em; margin-bottom: .28em}
+dt {font-weight: 750; color: var(--green)}
+dd {margin: 0 0 .6em}
+aside, #quiz-result:not(:empty) {padding: .85em 1em; border-left: 4px solid var(--accent); background: var(--wash); border-radius: .3em}
+aside b {display: block}
+.credits {border-top: 1px solid var(--line); padding-top: .25em; padding-bottom: 1.25em; color: var(--muted)}
+.credits summary {display: list-item; padding: .65em 0; color: var(--green); font-weight: 650}
+#quiz {padding: 0; border: 0; margin: 1em 0}
+#quiz legend {margin-bottom: .7em}
+#quiz label {display: flex; align-items: center; border: 1px solid var(--line); border-radius: .6em; background: var(--card); padding: .7em; margin-bottom: .4em; gap: .6em; min-height: 48px; cursor: pointer}
+input {accent-color: var(--green)}
+input:checked + span {font-weight: bold}
+#note {display: block; width: 100%; padding: .7em; margin: .45em 0; resize: vertical}
+.feedback-title {display: block; margin: 1.4em 0 .4em}
+#note-hint {color: var(--muted)}
+.reader-nav {flex: none; border-top: 1px solid var(--line); background: var(--card); padding-bottom: env(safe-area-inset-bottom)}
+.meter {height: 3px; background: var(--line)}
+#meter-fill {display: block; height: 100%; background: var(--green); width: 20%}
+.nav-inner {padding: .45rem 1rem}
+#next, #save-note {color: var(--on-button); background: var(--button); border-color: var(--button)}
+#progress {font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--muted)}
+@media (min-width: 46rem) { .quadros {grid-template-columns: repeat(3, minmax(0, 1fr))} }
+@media (max-width: 22rem) { .reader-tools,.nav-inner {padding-inline:.5rem} .reader-tools label {gap:.2rem} }

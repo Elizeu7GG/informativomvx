@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_inicio"> <fragment
+    android:id="@+id/nav_inicio"
+    android:name="com.example.defsadigital.ui.home.ContentFragment"
+    android:label="@string/menu_home"
+    tools:layout="@layout/fragment_content" />
+
+    <fragment
+        android:id="@+id/nav_gibi"
+        android:name="com.example.defsadigital.ui.gibi.GibiFragment"
+        android:label="@string/menu_gibi"
+        tools:layout="@layout/fragment_gibi" />
+
+    <fragment
+        android:id="@+id/nav_pua"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Política de Uso Aceitável"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_lgpd_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="LGPD e Responsabilidade"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_dados_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Classificação da Informação"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_triade_seguranca"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Tríade da Segurança"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_lei_12737"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Lei nº 12.737"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_iso_27000"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Normas ISO 27000"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_ameacas_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Engenharia Social e Phishing"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_malware_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Malware e Ransomware"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_email_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Segurança de E-mail"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_senhas_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Política de Senhas e MFA"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_redes_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Uso de Redes e VPN"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_byod_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Segurança de Dispositivos (BYOD)"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_seguranca_fisica"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Segurança Física"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_backup_corp"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Backup e Continuidade"
+        tools:layout="@layout/fragment_content" />
+    <fragment
+        android:id="@+id/nav_incidentes"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="Como Reportar um Incidente"
+        tools:layout="@layout/fragment_content" />
+
+    <fragment
+        android:id="@+id/nav_social"
+        android:name="com.example.defsadigital.ui.home.ContentFragment"
+        android:label="@string/engenharia_social"
+        tools:layout="@layout/fragment_content" />
+
+    <fragment
+        android:id="@+id/nav_relatos"
+        android:name="com.example.defsadigital.ui.relatos.RelatosFragment"
+        android:label="@string/relatos"
+        tools:layout="@layout/fragment_relatos" />
+
+</navigation>

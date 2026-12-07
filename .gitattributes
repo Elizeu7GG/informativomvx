@@ -1,0 +1,8 @@
+# Normaliza textos no repositório e preserva binários como estão.
+* text=auto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.jar binary

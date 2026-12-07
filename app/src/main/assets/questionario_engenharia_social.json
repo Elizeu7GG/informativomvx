@@ -1,0 +1,62 @@
+[
+  {
+    "pergunta": "O que é Engenharia Social?",
+    "opcoes": [
+      "Uma falha física nos equipamentos.",
+      "Uma técnica de manipulação para obter informações ou acessos.",
+      "Um sistema de monitoramento de rede."
+    ],
+    "resposta_correta": 1,
+    "feedback": "A Engenharia Social explora a confiança das pessoas para obter informações ou acessos."
+  },
+  {
+    "pergunta": "Qual das situações abaixo é um exemplo de Engenharia Social?",
+    "opcoes": [
+      "Receber uma atualização oficial do sistema.",
+      "Um desconhecido solicitar sua senha fingindo ser do suporte técnico.",
+      "Realizar um teste de conectividade."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Fingir ser do suporte técnico é uma forma de manipular a confiança de quem recebe a solicitação."
+  },
+  {
+    "pergunta": "Você recebeu um e-mail suspeito solicitando sua senha. O que deve fazer?",
+    "opcoes": [
+      "Enviar a senha para evitar bloqueios.",
+      "Clicar no link para verificar a solicitação.",
+      "Não fornecer informações e comunicar seu supervisor."
+    ],
+    "resposta_correta": 2,
+    "feedback": "Proteja suas credenciais e comunique a solicitação suspeita ao seu supervisor."
+  },
+  {
+    "pergunta": "Um funcionário de outro setor solicita uma alteração urgente. Como proceder?",
+    "opcoes": [
+      "Executar imediatamente, pois é funcionário da empresa.",
+      "Validar a solicitação com seu supervisor ou coordenador direto.",
+      "Compartilhar suas credenciais para agilizar o processo."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Valide o pedido pelos canais internos com seu supervisor ou coordenador direto."
+  },
+  {
+    "pergunta": "Por que não devemos compartilhar senhas e códigos de autenticação?",
+    "opcoes": [
+      "Porque são informações pessoais e confidenciais de acesso.",
+      "Porque dificultam o trabalho dos colegas.",
+      "Porque só podem ser utilizados durante o expediente."
+    ],
+    "resposta_correta": 0,
+    "feedback": "Senhas e códigos são credenciais pessoais e confidenciais."
+  },
+  {
+    "pergunta": "Em caso de dúvida sobre uma solicitação interna, qual é a atitude correta?",
+    "opcoes": [
+      "Atender à solicitação sem questionar.",
+      "Ignorar todos os procedimentos internos.",
+      "Procurar seu supervisor ou coordenador direto antes de executar."
+    ],
+    "resposta_correta": 2,
+    "feedback": "Confirme a solicitação com seu supervisor ou coordenador antes de executar qualquer ação."
+  }
+]

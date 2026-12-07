@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">Informativos MVX</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Portal de Segurança</string>
+    <string name="nav_header_subtitle">seguranca@mvx.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Configurações</string>
+
+    <string name="menu_home">Início</string>
+    <string name="engenharia_social">Engenharia Social: como se proteger no ambiente corporativo</string>
+    <string name="catalogo_cursos">Cursos</string>
+    <string name="progresso_cursos">%1$d de %2$d cursos concluídos</string>
+    <string name="curso_concluido">%1$s · Concluído</string>
+    <string name="marcar_concluido">Marcar como concluído</string>
+    <string name="leitura_concluida">Curso concluído</string>
+    <string name="questionario_fixacao">Questionário de fixação</string>
+    <string name="questionario_indisponivel">Questionário indisponível.</string>
+    <string name="questionario_progresso">%1$d de %2$d respondidas</string>
+    <string name="questionario_aprovado">Você acertou %1$d de %2$d. Curso concluído!</string>
+    <string name="questionario_reprovado">Você acertou %1$d de %2$d. São necessários 4 acertos. Tente novamente.</string>
+    <string name="questionario_instrucao">Marque uma alternativa. Acerte pelo menos 4 de 6 para concluir.</string>
+    <string name="questionario_confirmar">Confirmar resposta</string>
+    <string name="questionario_selecionar">Selecione uma alternativa para continuar.</string>
+    <string name="questionario_resultados">Finalizar avaliação</string>
+    <string name="questionario_proxima">Próxima pergunta</string>
+    <string name="questionario_cancelar">Cancelar</string>
+    <string name="relatos">Relatos e sugestões</string>
+    <string name="relato_topico">Tema do relato</string>
+    <string name="relato_descricao">Descreva o caso suspeito ou sua sugestão</string>
+    <string name="relato_abrir">Registrar ticket</string>
+    <string name="relato_local">Os relatos ficam salvos neste dispositivo.</string>
+    <string name="relato_obrigatorio">Escreva um relato ou uma sugestão.</string>
+    <string name="relato_falha">Não foi possível salvar o ticket. Tente novamente.</string>
+    <string name="relato_ticket">Ticket aberto · %1$s</string>
+    <string name="relato_historico">Tickets registrados</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_logo_description">Logo da Mundivox</string>
+    <string name="login_password">Senha</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_invalid_credentials">E-mail ou senha incorretos.</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="banner_do_topico">Banner do Tópico</string>
+</resources>

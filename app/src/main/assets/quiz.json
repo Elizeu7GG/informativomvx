@@ -1,0 +1,114 @@
+[
+  {
+    "pergunta": "Um colega de outro setor pede por e-mail uma lista de clientes com dados pessoais. O que você faz?",
+    "opcoes": [
+      "Envio imediatamente para ajudar",
+      "Peço autorização do meu gestor e verifico a real necessidade do pedido",
+      "Ignoro o e-mail",
+      "Envio para meu e-mail pessoal para analisar depois"
+    ],
+    "resposta_correta": 1,
+    "feedback": "Sempre valide pedidos de dados sensíveis. A LGPD exige que o tratamento de dados seja feito apenas para finalidades legítimas e necessárias."
+  },
+  {
+    "pergunta": "Você recebe um e-mail do \"CEO\" com o assunto \"URGENTE\" pedindo uma transferência bancária para um novo fornecedor. Qual a ação mais segura?",
+    "opcoes": [
+      "Fazer a transferência, pois a ordem veio do CEO",
+      "Responder o e-mail pedindo mais detalhes",
+      "Ligar para o CEO ou para o departamento financeiro para confirmar o pedido verbalmente",
+      "Apagar o e-mail para não se envolver"
+    ],
+    "resposta_correta": 2,
+    "feedback": "Isso é um sinal clássico de BEC (Business Email Compromise). Sempre confirme pedidos financeiros incomuns por um canal diferente (telefone)."
+  },
+  {
+    "pergunta": "O que é a Autenticação Multifator (MFA)?",
+    "opcoes": [
+      "Usar várias senhas complexas",
+      "Uma camada extra de segurança que exige um segundo fator de verificação, como um código no celular",
+      "Um software de antivírus avançado",
+      "Trocar a senha a cada múltiplos de 30 dias"
+    ],
+    "resposta_correta": 1,
+    "feedback": "MFA adiciona uma camada de proteção crucial, exigindo algo que você sabe (senha) e algo que você tem (celular), sendo a melhor defesa contra roubo de senhas."
+  }
+,
+  {
+    "pergunta": "Você precisa de uma informação que está em um relatório. Você nota que o documento está classificado como 'CONFIDENCIAL'. O que isso significa?",
+    "opcoes": [
+      "Que pode ser compartilhado com qualquer colega da empresa.",
+      "Que o acesso é limitado e o compartilhamento deve ser controlado, pois seu vazamento causaria danos significativos.",
+      "Que é uma informação pública e pode ser enviada para fora da empresa.",
+      "Que o documento deve ser deletado após o uso."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Correto. Informações 'Confidenciais' exigem o mais alto nível de cuidado, pois seu vazamento tem grande impacto negativo para o negócio."
+  },
+  {
+    "pergunta": "Ao entrar na empresa, você passa seu crachá e a porta destrava. Um colega que você não conhece vem logo atrás. Qual a atitude correta?",
+    "opcoes": [
+      "Segurar a porta para ele ser educado.",
+      "Ignorar e deixar a porta fechar, pois cada um deve usar seu próprio crachá.",
+      "Perguntar o nome dele e deixá-lo entrar se a resposta for convincente.",
+      "Avisar que a porta está com defeito."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Exato. A política de não dar 'carona' (tailgating) garante que apenas pessoas autorizadas entrem em nossas instalações. Cada um é responsável por seu próprio acesso."
+  },
+  {
+    "pergunta": "Qual pilar da Tríade da Segurança da Informação (CID) garante que os dados não foram alterados indevidamente e são confiáveis?",
+    "opcoes": [
+      "Confidencialidade",
+      "Disponibilidade",
+      "Autenticidade",
+      "Integridade"
+    ],
+    "resposta_correta": 3,
+    "feedback": "Perfeito. A Integridade é o pilar que garante a precisão e a confiabilidade da informação, assegurando que ela não sofreu alterações não autorizadas."
+  },
+  {
+    "pergunta": "Você clicou em um link e suspeita que seu computador foi infectado. Qual é a PRIMEIRA coisa que você deve fazer?",
+    "opcoes": [
+      "Ligar imediatamente para a equipe de TI para avisar.",
+      "Desconectar o computador da rede (tirar o cabo ou desligar o Wi-Fi).",
+      "Desligar o computador pelo botão de força para parar o vírus.",
+      "Rodar uma verificação completa do antivírus."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Correto! Isolar o dispositivo da rede é a prioridade número um para impedir que um possível malware se espalhe para outros computadores da empresa. O segundo passo é ligar para a TI."
+  }
+,
+  {
+    "pergunta": "Um colega está de férias e te pede a senha de um sistema para que ele possa 'resolver algo rápido' de casa. Qual é a sua atitude?",
+    "opcoes": [
+      "Passo a senha para ajudar, pois somos do mesmo time.",
+      "Anoto a senha em um papel e deixo na mesa dele.",
+      "Explico que a senha é pessoal e intransferível e oriento que ele contate nosso gestor para obter um acesso temporário, se necessário.",
+      "Mudo minha senha para uma temporária, passo para ele e depois volto para a original."
+    ],
+    "resposta_correta": 2,
+    "feedback": "Correto. As senhas são a sua identidade digital. Compartilhá-las é uma violação grave da política de segurança, e você seria responsabilizado pelas ações do seu colega."
+  },
+  {
+    "pergunta": "Você está trabalhando de casa e precisa acessar o sistema de CRM da empresa. Qual é o procedimento correto?",
+    "opcoes": [
+      "Acessar diretamente pelo navegador, pois estou em casa e minha rede é segura.",
+      "Conectar primeiro à VPN da empresa e só então acessar o sistema de CRM.",
+      "Usar o 4G do celular, que é mais seguro que o Wi-Fi de casa.",
+      "Pedir para um colega no escritório consultar a informação para mim."
+    ],
+    "resposta_correta": 1,
+    "feedback": "Exato. Todo e qualquer acesso remoto a sistemas internos da empresa deve, obrigatoriamente, ser feito através da VPN, que garante um canal de comunicação criptografado e seguro."
+  },
+  {
+    "pergunta": "De acordo com os princípios da LGPD, o que significa o princípio da 'Necessidade'?",
+    "opcoes": [
+      "Que você precisa de permissão do cliente para tudo.",
+      "Que os dados devem ser coletados apenas se forem necessários para a empresa lucrar.",
+      "Que o acesso aos dados pessoais deve ser limitado ao mínimo indispensável para realizar uma tarefa específica.",
+      "Que é necessário apagar os dados imediatamente após o uso."
+    ],
+    "resposta_correta": 2,
+    "feedback": "Perfeito. O princípio da 'Necessidade' visa combater o acesso excessivo a dados. Se para resolver um problema você só precisa do nome do cliente, não há necessidade de ver seu endereço ou CPF."
+  }
+]
