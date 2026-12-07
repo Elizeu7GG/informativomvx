@@ -71,6 +71,25 @@ Sob o nome ficam apenas nome e CPF.
 **Antes de qualquer mudança**: commit no git do estado atual + atualização deste documento
 (plano e estado). Ao concluir, registrar na seção 3.
 
+### 2.4 Banco de dados local (SQLite): senha em hash + certificados emitidos
+
+Solicitado em 07/12/2026. Três entregas:
+
+1. **Banco de dados** — SQLite nativo (`SQLiteOpenHelper`, banco `mvx.db`). Sem Room/KSP:
+   o projeto é offline/MVP e isso evita dependências e plugins novos no build.
+2. **Duas tabelas**:
+   - `senhas`: `email` (único), `hash`, `atualizada_em`.
+   - `certificados_emitidos`: **somente** `codigo` (único), `nome`, `data` e `temas`
+     (títulos dos 17 temas, separados por "; ") — sem CPF nem percentual, a pedido do
+     proprietário. O registro acontece no momento da emissão (`TrilhaFragment.emitirCertificado`).
+3. **Senhas em hash** — nunca em texto simples: HMAC-SHA256 iterado (10 mil rodadas) com
+   salt aleatório de 16 bytes por senha; formato `iteracoes:salt(hex):hash(hex)`.
+   - `Credenciais` valida contra o hash (`confere`) e grava hash (`alterar`).
+   - Migração automática: se existir senha em texto simples do SharedPreferences antigo
+     (`acesso.xml`), ela é transformada em hash no banco e o valor antigo é apagado.
+   - Sem linha no banco, a senha padrão `admin` é semeada já com hash.
+   - Testes unitários do hash em JVM pura (`HashSenhaTest`).
+
 ---
 
 ## 3. Registro de alterações
