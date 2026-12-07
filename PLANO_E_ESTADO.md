@@ -1,0 +1,80 @@
+# Plano e Estado — Informativos MVX (InformativoMVX-Gibi)
+
+> Documento de continuidade: registra o **estado** do app e o **plano** das próximas mudanças.
+> Projeto: `informativomvx-gibi` (app Android "Informativos MVX", pacote `com.example.defsadigital`).
+> Versão: 1.0 — 07/12/2026 · Sessão: OpenCode.
+> Complementa (e substitui, para o estado atual) o `DESENVOLVIMENTO_MUNDIVOX.md` da fase anterior da trilha.
+
+---
+
+## 1. Estado atual (07/12/2026)
+
+### 1.1 Produto
+
+App offline de integração/reintegração em Segurança da Informação da Mundivox, com login MVP
+(`seguranca@mvx.com` / senha `admin`) e trilha guiada.
+
+### 1.2 O que já está pronto
+
+- **Trilha sequencial com 17 temas** (`trilha_integracao.json`): 16 temas de conteúdo + o
+  **gibi como tema 17 (final)**. Cada tema de conteúdo tem 2 questões; o gibi tem 1 (o
+  exercício do Pix). Total: **33 questões**, 4 tentativas por questão, aprovação com **70%**
+  (mínimo **24 acertos**).
+- **Gibi dentro da trilha**: ao chegar no tema 17, a história "A ligação das 8h47" abre em
+  WebView na tela da trilha (`TrilhaFragment` + `GibiTrilhaBridge`). O exercício do Pix é
+  validado pela engine da trilha via ponte JS↔Kotlin (`AndroidGibi`): cada resposta conta como
+  tentativa; após 4 erros a resposta correta é revelada e as alternativas travam; ao encerrar,
+  aparece o botão **"Ver resultado da trilha"**, que leva à tela de resultado e ao certificado.
+- **Gibi sem excessos**: barra superior Cena/Texto removida (texto integral legível, nada atrás
+  dos botões Anterior/Próxima) e **créditos removidos** de todas as páginas do gibi.
+- **Sem acessos soltos ao gibi**: item do menu lateral e ação "Ler o gibi" da home removidos;
+  `GibiFragment`/`fragment_gibi.xml`/destino `nav_gibi` excluídos.
+- **Certificado**: emitido após aprovação (nome + CPF válido obrigatórios). Carga e nota
+  dinâmicas (**17 temas / 33 questões**) na tela e no PDF (FileProvider + compartilhamento).
+- **Texto-guia da home** atualizado para refletir os 17 temas e o gibi no tema final.
+
+### 1.3 Qualidade
+
+- Testes unitários (JVM): engine da trilha, validação da config real (17/33/24), CPF — **passando**.
+- E2E no emulador (`emulator-5554`): fluxo completo trilha → gibi tema 17 → resposta validada
+  (2 tentativas, acerto) → resultado 33/33 APTO → certificado emitido — **validado**.
+- Estado do emulador: progresso de **teste** semeado (16 temas concluídos + gibi respondido).
+  Para zerar: "Reiniciar trilha" na home (mantém certificado emitido) ou `adb shell pm clear
+  com.example.defsadigital`.
+
+### 1.4 Git
+
+- Branch `main`; baseline `4097ab3` (tag `baseline-2026-12-07`).
+- Este commit registra todo o estado descrito acima **antes** das próximas mudanças.
+
+---
+
+## 2. Plano (próximas mudanças — solicitadas em 07/12/2026)
+
+### 2.1 Certificado: e-mail abaixo do código
+
+Mover a linha "E-mail: seguranca@mvx.com" de baixo do nome para **abaixo de "Código: ..."**,
+tanto no certificado em tela (`fragment_certificado.xml`) quanto no PDF (`CertificadoPdf.kt`).
+Sob o nome ficam apenas nome e CPF.
+
+### 2.2 Trocar a senha de acesso quando quiser
+
+- Novo item **"Alterar senha"** no menu lateral (disponível a qualquer momento logado).
+- Diálogo com: senha atual, nova senha e confirmação (com validação).
+- A senha passa a ser salva no aparelho (SharedPreferences, padrão `admin`); o e-mail continua
+  fixo (`seguranca@mvx.com`).
+- Premissa registrada: senha em texto simples por ora (MVP offline); futuro: hash + autenticação
+  real.
+
+### 2.3 Regra de trabalho (do proprietário)
+
+**Antes de qualquer mudança**: commit no git do estado atual + atualização deste documento
+(plano e estado). Ao concluir, registrar na seção 3.
+
+---
+
+## 3. Registro de alterações
+
+- **07/12/2026** — Estado da seção 1 registrado em commit; documento criado.
+- **07/12/2026** — (a preencher) Implementação dos itens 2.1 e 2.2: e-mail abaixo do código no
+  certificado (tela e PDF) e troca de senha de acesso via menu lateral.

@@ -10,15 +10,6 @@
 <script src="leitor.js" defer></script>
 </head>
 <body>
-<div class="reader-tools" id="tools">
-<label class="select-scene"><span>Cena</span><select id="scenes" aria-label="Escolher cena"><option value="0">1. A ligação</option>
-<option value="1">2. A suspeita</option>
-<option value="2">3. A conexão</option>
-<option value="3">4. A ficha</option>
-<option value="4">5. O pedido de Pix</option></select></label><label class="select-font"><span>Texto</span><select id="font" aria-label="Tamanho do texto"><option value="1">Padrão</option>
-<option value="1.2">Grande</option>
-<option value="1.4">Maior</option></select></label>
-</div>
 <main>
   <section aria-labelledby="titulo-1" class="scene">
     <p class="time">08h47  /  Plantão em Curitiba</p>
@@ -106,17 +97,13 @@
 <legend>Você liberaria o Pix?</legend>
 <label><input type="radio" name="pix" value="A"><span>Responderia ao mesmo e-mail pedindo confirmação.</span></label><label><input type="radio" name="pix" value="B"><span>Ligaria para o financeiro pelo número do diretório interno.</span></label><label><input type="radio" name="pix" value="C"><span>Pagaria porque reconheço a assinatura.</span></label>
 </fieldset>
-<p id="quiz-result" role="status" aria-live="polite"></p></section>
+<p id="quiz-result" role="status" aria-live="polite"></p>
+<p><button id="trilha-concluir" type="button" hidden>Ver resultado da trilha</button></p></section>
 <section id="finished" hidden><p class="time">Fim do plantão</p>
 <h1 tabindex="-1">Leitura concluída</h1>
 <p>Paula voltou à audiência e o cadastro ficou com o e-mail que ela confirmou.</p>
 <label class="feedback-title" for="note">O que deixaria o gibi mais claro?</label><p id="note-hint">Opcional. A sugestão fica neste aparelho. Evite dados pessoais.</p>
-<textarea id="note" rows="3" maxlength="300" aria-describedby="note-hint"></textarea><button id="save-note" type="button">Salvar sugestão</button><p id="note-status" role="status"></p></section><details class="credits">
-  <summary>Créditos do projeto</summary>
-  <p><b>Elizeu (@Elizeu7GG)</b> · Coprodução desta edição do aplicativo, autoria do gibi e desenvolvimento do módulo de leitura.</p>
-  <p><b>Alisson Siqueira Silva</b> · Desenvolvimento do aplicativo e coprodução desta edição do aplicativo.</p>
-  <p>Projeto acadêmico da UTFPR. Caso fictício ambientado na Mundivox. O código-base mantém os créditos de Thiago Cardoso Caetano e Alisson Siqueira Silva.</p>
-</details>
+<textarea id="note" rows="3" maxlength="300" aria-describedby="note-hint"></textarea><button id="save-note" type="button">Salvar sugestão</button><p id="note-status" role="status"></p></section>
 </main>
 <nav class="reader-nav" aria-label="Navegação pelo gibi"><div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
 <div class="nav-inner">

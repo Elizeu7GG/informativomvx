@@ -3,104 +3,17 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
-    <group android:id="@+id/menu_principal" android:checkableBehavior="single">
+    <group
+        android:id="@+id/menu_principal"
+        android:checkableBehavior="single">
         <item
             android:id="@id/nav_inicio"
             android:icon="@drawable/ic_menu_home"
             android:title="@string/menu_home" />
         <item
-            android:id="@id/nav_gibi"
-            android:icon="@android:drawable/ic_menu_view"
-            android:title="@string/menu_gibi" />
-        <item
             android:id="@id/nav_relatos"
             android:icon="@android:drawable/ic_menu_edit"
             android:title="@string/relatos" />
-    </group>
-
-    <group android:checkableBehavior="single">
-        <item
-            android:id="@+id/nav_header_politicas"
-            android:title="Políticas e Conformidade"
-            android:enabled="false" />
-        <item
-            android:id="@+id/nav_pua"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Política de Uso Aceitável (PUA)" />
-        <item
-            android:id="@+id/nav_lgpd_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="LGPD e Responsabilidade Corporativa" />
-        <item
-            android:id="@+id/nav_dados_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Classificação da Informação" />
-        <item
-            android:id="@+id/nav_triade_seguranca"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Tríade da Seg. da Informação" />
-        <item
-            android:id="@+id/nav_lei_12737"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Lei nº 12.737 (C. Dieckmann)" />
-        <item
-            android:id="@+id/nav_iso_27000"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Normas ISO 27000" />
-    </group>
-
-    <group android:checkableBehavior="single">
-        <item
-            android:id="@+id/nav_header_ameacas"
-            android:title="Ameaças e Defesas"
-            android:enabled="false"/>
-        <item
-            android:id="@id/nav_social"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="@string/engenharia_social" />
-        <item
-            android:id="@+id/nav_ameacas_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Engenharia Social e Phishing" />
-        <item
-            android:id="@+id/nav_malware_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Malware e Ransomware" />
-        <item
-            android:id="@+id/nav_email_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Segurança de E-mail" />
-    </group>
-
-    <group android:checkableBehavior="single">
-        <item
-            android:id="@+id/nav_header_praticas"
-            android:title="Boas Práticas Corporativas"
-            android:enabled="false"/>
-        <item
-            android:id="@+id/nav_senhas_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Política de Senhas e MFA" />
-        <item
-            android:id="@+id/nav_redes_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Uso de Redes e VPN" />
-        <item
-            android:id="@+id/nav_byod_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Segurança de Dispositivos (BYOD)" />
-        <item
-            android:id="@+id/nav_seguranca_fisica"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Segurança Física" />
-        <item
-            android:id="@+id/nav_backup_corp"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Backup e Continuidade" />
-        <item
-            android:id="@+id/nav_incidentes"
-            android:icon="@drawable/ic_curso_lampada"
-            android:title="Como Reportar um Incidente" />
     </group>
 
 </menu>

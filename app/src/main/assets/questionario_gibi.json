@@ -1,0 +1,12 @@
+[
+  {
+    "pergunta": "Você liberaria o Pix?",
+    "opcoes": [
+      "Responderia ao mesmo e-mail pedindo confirmação.",
+      "Ligaria para o financeiro pelo número do diretório interno.",
+      "Pagaria porque reconheço a assinatura."
+    ],
+    "resposta_correta": 1,
+    "feedback": "O número do diretório é um canal independente para confirmar o pedido antes de pagar."
+  }
+]

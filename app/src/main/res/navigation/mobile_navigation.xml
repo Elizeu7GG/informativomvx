@@ -10,10 +10,16 @@
     tools:layout="@layout/fragment_content" />
 
     <fragment
-        android:id="@+id/nav_gibi"
-        android:name="com.example.defsadigital.ui.gibi.GibiFragment"
-        android:label="@string/menu_gibi"
-        tools:layout="@layout/fragment_gibi" />
+        android:id="@+id/nav_trilha"
+        android:name="com.example.defsadigital.ui.trilha.TrilhaFragment"
+        android:label="@string/trilha_titulo"
+        tools:layout="@layout/fragment_trilha" />
+
+    <fragment
+        android:id="@+id/nav_certificado"
+        android:name="com.example.defsadigital.ui.certificado.CertificadoFragment"
+        android:label="@string/menu_certificado"
+        tools:layout="@layout/fragment_certificado" />
 
     <fragment
         android:id="@+id/nav_pua"

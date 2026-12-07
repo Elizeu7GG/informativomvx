@@ -87,7 +87,7 @@ A edição do projeto para a Mundivox preserva os créditos do código-base a Th
 
 ### História em quadrinhos
 
-No início, toque em **Ler o gibi · A ligação das 8h47**, ou escolha **História em quadrinhos** no menu lateral. O leitor funciona offline. As cinco cenas trazem balões em texto ajustável e quadros adaptados à tela. É possível avançar, voltar ou saltar para uma cena. O app lembra a cena, a posição de leitura, a preferência de texto e a resposta ao exercício do Pix. Ao concluir, o leitor pode salvar uma sugestão no aparelho. Os créditos ficam disponíveis em cada cena.
+O gibi **A ligação das 8h47** é o tema final (tema 17) da Trilha de Integração e Reintegração e não tem mais acesso solto no app: ele é aberto dentro da trilha. O leitor funciona offline. As cinco cenas trazem balões em texto e quadros adaptados à tela, com navegação Anterior/Próxima. O app lembra a cena e a posição de leitura. O exercício do Pix no fim do gibi é validado pela engine da trilha (até 4 tentativas, como nas demais questões) e entra na pontuação final: ao concluir o tema, o colaborador vê o resultado da trilha e pode emitir o certificado. Ao concluir, o leitor pode salvar uma sugestão no aparelho.
 
 ## 📝 Licença
 

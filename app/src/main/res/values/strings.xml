@@ -8,6 +8,7 @@
     <string name="action_settings">Configurações</string>
 
     <string name="menu_home">Início</string>
+    <string name="menu_certificado">Certificado</string>
     <string name="engenharia_social">Engenharia Social: como se proteger no ambiente corporativo</string>
     <string name="catalogo_cursos">Cursos</string>
     <string name="progresso_cursos">%1$d de %2$d cursos concluídos</string>
@@ -44,4 +45,83 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="banner_do_topico">Banner do Tópico</string>
+
+    <!-- Trilha de integração e reintegração -->
+    <string name="trilha_titulo">Trilha de Integração e Reintegração</string>
+    <string name="trilha_iniciar">Iniciar trilha</string>
+    <string name="trilha_continuar">Continuar trilha</string>
+    <string name="trilha_ver_resultado">Ver resultado</string>
+    <string name="trilha_progresso">%1$d de %2$d temas concluídos</string>
+    <string name="trilha_progresso_tema">Tema %1$d de %2$d · %3$d de %2$d temas concluídos</string>
+    <string name="trilha_certificado_disponivel">Certificado disponível</string>
+    <string name="trilha_reiniciar">Reiniciar trilha</string>
+    <string name="trilha_reiniciar_titulo">Reiniciar trilha?</string>
+    <string name="trilha_reiniciar_mensagem">As respostas e tentativas serão apagadas. O certificado já emitido será mantido.</string>
+    <string name="trilha_indisponivel">Trilha indisponível. Verifique a configuração.</string>
+    <string name="trilha_erro_detalhe">Detalhe: %1$s</string>
+    <string name="trilha_ir_questoes">Ir para as questões</string>
+    <string name="trilha_questao_titulo">Questão %1$d de %2$d</string>
+    <string name="trilha_tentativa">Tentativa %1$d de %2$d</string>
+    <string name="trilha_acerto_tentativa">Acerto na tentativa %1$d de %2$d</string>
+    <string name="trilha_encerrada_tentativas">Encerrada após %1$d tentativas</string>
+    <string name="trilha_aguardando">Aguardando a questão 1</string>
+    <string name="trilha_encerrada_sem_acerto">Incorreto nas 4 tentativas. A resposta correta foi revelada.</string>
+    <string name="trilha_responder">Responder</string>
+    <string name="trilha_tentar_novamente">Tentar novamente</string>
+    <string name="trilha_proxima_questao">Próxima questão</string>
+    <string name="trilha_ver_conclusao">Ver conclusão do tema</string>
+    <string name="trilha_concluir_tema">Concluir tema</string>
+    <string name="trilha_opcao_correta">%1$s (correta)</string>
+    <string name="trilha_bloqueio">Responda a questão 1 para liberar.</string>
+    <string name="trilha_selecionar">Selecione uma alternativa.</string>
+    <string name="trilha_correto">Correto!</string>
+    <string name="trilha_incorreto">Incorreto. Tentativa %1$d de %2$d.</string>
+    <string name="trilha_resposta_correta">Resposta correta: %1$s</string>
+    <string name="trilha_tema_concluido">Tema concluído</string>
+    <string name="trilha_tema_resumo">%1$d de %2$d acertos neste tema.</string>
+    <string name="trilha_abrir_proximo">Abrir próximo tema</string>
+    <string name="trilha_resultado_titulo">Resultado da trilha</string>
+    <string name="trilha_resultado_resumo">Você concluiu os %1$d temas da trilha.</string>
+    <string name="trilha_resultado_nota">%1$d de %2$d acertos (%3$s%%)</string>
+    <string name="trilha_apto">APTO</string>
+    <string name="trilha_nao_apto">NÃO APTO</string>
+    <string name="trilha_resultado_apto">Parabéns! Você atingiu o mínimo de %1$d%%.</string>
+    <string name="trilha_resultado_reprovado">Você precisa de %1$d acertos. Refazer a trilha apaga as tentativas e permite tentar novamente.</string>
+    <string name="trilha_emitir_certificado">Emitir certificado</string>
+    <string name="trilha_abrir_certificado">Abrir certificado</string>
+    <string name="trilha_refazer">Refazer trilha</string>
+    <string name="trilha_voltar_inicio">Voltar ao início</string>
+    <string name="trilha_sair_titulo">Sair da trilha?</string>
+    <string name="trilha_sair_mensagem">Seu progresso será salvo. Você poderá continuar depois.</string>
+    <string name="trilha_sair_confirmar">Sair</string>
+    <string name="trilha_ficar">Continuar na trilha</string>
+    <string name="trilha_nome_titulo">Identificação para o certificado</string>
+    <string name="trilha_nome_mensagem">Informe seu nome completo e o CPF. Os dois aparecerão no certificado.</string>
+    <string name="trilha_nome_dica">Digite o nome</string>
+    <string name="trilha_cpf_dica">Digite o CPF</string>
+    <string name="trilha_nome_obrigatorio">Informe seu nome completo.</string>
+    <string name="trilha_cpf_obrigatorio">Informe o CPF.</string>
+    <string name="trilha_cpf_invalido">CPF inválido. Confira os 11 dígitos.</string>
+    <string name="trilha_boas_vindas">Informe seu nome completo e o CPF para iniciar a trilha.</string>
+    <string name="trilha_salvar">Salvar</string>
+    <string name="trilha_cancelar">Cancelar</string>
+
+    <!-- Certificado -->
+    <string name="certificado_titulo">CERTIFICADO DE CONCLUSÃO — APTO</string>
+    <string name="certificado_marca">MUNDIVOX</string>
+    <string name="certificado_area">Segurança da Informação</string>
+    <string name="certificado_texto">Certificamos que o(a) colaborador(a) concluiu a trilha com aproveitamento mínimo de 70%.</string>
+    <string name="certificado_trilha">Trilha de Integração e Reintegração em Segurança da Informação</string>
+    <string name="certificado_carga">%1$d temas / %2$d questões</string>
+    <string name="certificado_aproveitamento">Aproveitamento: %1$d/%2$d (%3$s%%)</string>
+    <string name="certificado_emissao">Emitido em: %1$s</string>
+    <string name="certificado_codigo">Código: %1$s</string>
+    <string name="certificado_compartilhar">Compartilhar PDF</string>
+    <string name="certificado_voltar">Voltar ao início</string>
+    <string name="certificado_indisponivel">Nenhum certificado emitido. Conclua a trilha com 70% ou mais.</string>
+    <string name="certificado_erro_pdf">Não foi possível gerar o PDF. Tente novamente.</string>
+    <string name="certificado_compartilhar_titulo">Compartilhar certificado</string>
+    <string name="certificado_email">E-mail: %1$s</string>
+    <string name="certificado_cpf">CPF: %1$s</string>
+    <string name="certificado_nome_fallback">Colaborador(a)</string>
 </resources>

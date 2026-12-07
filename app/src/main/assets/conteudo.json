@@ -10,7 +10,7 @@
     "titulo": "Informativos MVX",
     "chave_imagem": "pagina_inicial_1200x150",
     "texto": "Bem-vindo(a) ao nosso portal central de Segurança da Informação e Conformidade.<br/><br/>Como colaborador(a) de uma operadora de telecomunicações, você desempenha um papel vital na proteção da nossa infraestrutura e, mais importante, na privacidade dos dados de milhões de clientes que confiam em nossos serviços.<br/><br/>Este aplicativo é seu guia de referência essencial. Aqui você encontrará informações claras sobre nossas políticas, as ameaças que enfrentamos e as boas práticas que todos devemos seguir para manter nossa empresa e nossos clientes seguros.",
-    "texto_apos_banners": "<h4>Como usar este portal:</h4>&#8226; Escolha um curso na lista abaixo ou no <b>menu lateral</b>.<br/>&#8226; Use <b>Relatos e sugestões</b> para registrar um caso suspeito ou uma sugestão.<br/><br/>A segurança é uma jornada contínua e uma responsabilidade compartilhada. <b>Contamos com você!</b>"
+    "texto_apos_banners": "<h4>Como usar este portal:</h4>&#8226; Comece pela <b>Trilha de Integração e Reintegração</b>, com 17 temas — o último é a <b>História em quadrinhos</b>.<br/>&#8226; No tema final, leia o gibi <b>A ligação das 8h47</b> e responda ao exercício do Pix: a resposta vale para o resultado e o certificado.<br/>&#8226; Use <b>Relatos e sugestões</b> para registrar um caso suspeito ou uma sugestão.<br/><br/>A segurança é uma jornada contínua e uma responsabilidade compartilhada. <b>Contamos com você!</b>"
   },
   {
     "chave": "pua",
@@ -108,5 +108,11 @@
     "titulo": "Como Reportar um Incidente: Aja Rápido!",
     "chave_imagem": "boas_praticas_corporativas_1200x150",
     "texto": "Incidentes de segurança acontecem. Você clicou em um link que não devia, seu notebook foi roubado ou você notou uma atividade estranha. A pior coisa a fazer é ficar em silêncio por medo ou vergonha. <b>Sua ação rápida e honesta é a ferramenta mais importante para limitar os danos.</b><br/><br/><h4>Quando Reportar? IMEDIATAMENTE!</h4>&#8226; Se você suspeita que clicou em um link de phishing ou abriu um anexo malicioso.<br/>&#8226; Se você forneceu suas credenciais (usuário e senha) em um site que agora parece suspeito.<br/>&#8226; Se seu computador ou celular corporativo foi perdido ou roubado.<br/>&#8226; Se você notar qualquer atividade estranha em suas contas (e-mails que você não enviou, etc.).<br/><br/><h4>O Procedimento de Emergência em 3 Passos:</h4><b>1. ISOLE o Dispositivo:</b><br/>A primeira e mais importante ação é impedir que um possível malware se espalhe. <b>Desconecte seu computador da rede.</b> Retire o cabo de rede ou desligue o Wi-Fi. Não se preocupe em salvar seu trabalho, a prioridade é conter a ameaça.<br/><br/><b>2. NÃO DESLIGUE ou Reinicie:</b><br/>Deixe o computador ligado exatamente como está. Desligá-lo pode apagar evidências vitais (na memória RAM) que a equipe de TI precisa para investigar a extensão do ataque e entender o que aconteceu.<br/><br/><b>3. COMUNIQUE Imediatamente:</b><br/><b>Use o telefone.</b> Ligue para o ramal de emergência do Help Desk ou da equipe de Segurança da Informação (CSIRT). Não mande um e-mail, pois sua conta pode estar comprometida. Informe seu nome, sua localização e o que aconteceu de forma clara e calma.<br/><br/><h4>Reportar Não é Culpa, é Responsabilidade</h4>A empresa valoriza e apoia os colaboradores que reportam incidentes rapidamente. A velocidade da sua comunicação pode salvar a empresa de um prejuízo milionário ou de um dano irreparável à nossa reputação. Você não será punido por ter sido vítima de um ataque; você será reconhecido por agir de forma profissional e responsável."
+  },
+  {
+    "chave": "gibi",
+    "titulo": "Gibi · A ligação das 8h47",
+    "chave_imagem": "boas_praticas_corporativas_1200x150",
+    "texto": "Leia a historia em quadrinhos e responda ao exercicio do Pix no final. As respostas do gibi valem para o resultado da trilha."
   }
 ]

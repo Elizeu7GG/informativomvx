@@ -3,6 +3,7 @@
 const scenes = Array.from(document.querySelectorAll('.scene'));
 const byId = id => document.getElementById(id);
 const main = document.querySelector('main');
+const ponte = window.AndroidGibi || null;
 const last = scenes.length;
 const key = 'mvx.gibi.8h47.v1';
 let stored = {};
@@ -28,10 +29,7 @@ function display(focusTitle) {
   scenes.forEach((scene, i) => { scene.hidden = i !== page; });
   const done = page === last;
   byId('finished').hidden = !done;
-  byId('scenes').value = String(Math.min(page, last - 1));
-  byId('scenes').disabled = done;
   document.documentElement.dataset.size = size;
-  byId('font').value = size;
   byId('prev').disabled = page === 0;
   byId('next').textContent = done ? 'Reler' : page === last - 1 ? 'Concluir' : 'Próxima';
   byId('progress').textContent = done ? 'Concluído' : (page + 1) + ' de ' + last;
@@ -54,21 +52,35 @@ byId('next').addEventListener('click', () => {
     go(0);
   } else { go(page + 1); }
 });
-byId('scenes').addEventListener('change', e => go(Number(e.target.value)));
-byId('font').addEventListener('change', e => {
-  size = e.target.value;
-  document.documentElement.dataset.size = size;
-  save();
-});
+byId('scenes')?.addEventListener('change', e => go(Number(e.target.value)));
 document.querySelectorAll('input[name=pix]').forEach(input => {
   input.checked = input.value === answer;
   input.addEventListener('change', () => {
     answer = input.value;
     byId('quiz-result').textContent = answers[answer];
     save();
+    ponte?.responder(answer);
   });
 });
 byId('quiz-result').textContent = answers[answer] || '';
+
+// Estado da questao vindo da trilha (Android): encerra tentativas,
+// revela a resposta correta e libera o botao de resultado.
+let trilha = null;
+function aplicarTrilha() {
+  const btn = byId('trilha-concluir');
+  if (!btn) return;
+  if (!trilha || !trilha.encerrada) { btn.hidden = true; return; }
+  document.querySelectorAll('input[name=pix]').forEach(input => { input.disabled = true; });
+  if (trilha.revelar && trilha.correta) {
+    const input = document.querySelector('input[name=pix][value="' + trilha.correta + '"]');
+    const texto = input && input.nextElementSibling ? input.nextElementSibling.textContent.trim() : '';
+    if (texto) byId('quiz-result').textContent = 'Resposta correta: ' + texto;
+  }
+  btn.hidden = false;
+}
+window.trilhaGibiEstado = function (estado) { trilha = estado || null; aplicarTrilha(); };
+byId('trilha-concluir').addEventListener('click', () => ponte?.concluir());
 byId('note').value = note;
 byId('save-note').addEventListener('click', () => {
   note = byId('note').value.trim().slice(0, 300);
@@ -84,3 +96,4 @@ main.addEventListener('scroll', () => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) rememberScroll(); });
 window.addEventListener('pagehide', rememberScroll);
 display(false);
+ponte?.pronto();

@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
@@ -16,9 +17,14 @@ import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.Cursos
 import com.example.defsadigital.R
 import com.example.defsadigital.databinding.FragmentContentBinding
+import com.example.defsadigital.trilha.ProgressoTrilha
+import com.example.defsadigital.trilha.ProgressoTrilhaRepository
+import com.example.defsadigital.trilha.TrilhaConfig
+import com.example.defsadigital.trilha.TrilhaEngine
 import com.example.defsadigital.ui.quiz.QuizFragment
 import com.example.defsadigital.ui.relatos.RelatosFragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 
 class ContentFragment : Fragment() {
@@ -110,31 +116,16 @@ class ContentFragment : Fragment() {
     }
 
     private fun renderActions() {
-        val courseKey = Cursos.destinos[findNavController().currentDestination?.id]
+        val destinationId = findNavController().currentDestination?.id
+        val courseKey = Cursos.destinos[destinationId]
         binding.contentActions.removeAllViews()
-        if (courseKey == null) {
-            addAction(getString(R.string.gibi_abrir)) {
-                findNavController().navigate(R.id.nav_gibi)
-            }
-            val total = Cursos.destinos.size
-            val completed = Cursos.destinos.values.count { Cursos.concluido(requireContext(), it) }
-            val heading = TextView(requireContext()).apply {
-                text = getString(R.string.catalogo_cursos) + "\n" +
-                    getString(R.string.progresso_cursos, completed, total)
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Subtitle1)
-            }
-            binding.contentActions.addView(heading)
-            Cursos.destinos.forEach { (destination, key) ->
-                val course = ContentRepository.getConteudoPorChave(key) ?: return@forEach
-                val title = if (Cursos.concluido(requireContext(), key)) {
-                    getString(R.string.curso_concluido, course.titulo)
-                } else {
-                    course.titulo
-                }
-                addAction(title) { findNavController().navigate(destination) }
-            }
+
+        if (destinationId == R.id.nav_inicio) {
+            renderHomeActions()
             return
         }
+
+        if (courseKey == null) return
 
         if (Cursos.concluido(requireContext(), courseKey)) {
             addAction(getString(R.string.leitura_concluida)).isEnabled = false
@@ -155,14 +146,108 @@ class ContentFragment : Fragment() {
         }
     }
 
-    private fun addAction(title: String, action: (() -> Unit)? = null): MaterialButton {
-        return MaterialButton(requireContext(), null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+    /**
+     * Home da trilha: um unico caminho sequencial. A lista de temas sai daqui
+     * para impedir que o colaborador pule etapas. Relatos continua como extra;
+     * o gibi e o tema final da trilha.
+     */
+    private fun renderHomeActions() {
+        val config = ContentRepository.getTrilhaConfig()
+        val heading = TextView(requireContext()).apply {
+            text = getString(R.string.trilha_titulo)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Subtitle1)
+            setPadding(0, dp(8), 0, dp(4))
+        }
+        binding.contentActions.addView(heading)
+
+        if (config == null) {
+            addAction(getString(R.string.trilha_indisponivel)).isEnabled = false
+        } else {
+            val repositorio = ProgressoTrilhaRepository(requireContext())
+            val estado = repositorio.carregar(config, ProgressoTrilhaRepository.EMAIL_PADRAO)
+            val concluidos = TrilhaEngine.temasConcluidos(estado, config)
+            val iniciou = estado.temas.values.any { tema ->
+                tema.concluido || tema.questoes.any { it.tentativas > 0 }
+            }
+            val concluida = TrilhaEngine.trilhaConcluida(estado, config)
+
+            binding.contentActions.addView(TextView(requireContext()).apply {
+                text = getString(R.string.trilha_progresso, concluidos, config.ordem.size)
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Body2)
+                setPadding(0, 0, 0, dp(10))
+            })
+
+            val rotulo = when {
+                concluida -> getString(R.string.trilha_ver_resultado)
+                iniciou -> getString(R.string.trilha_continuar)
+                else -> getString(R.string.trilha_iniciar)
+            }
+            addAction(rotulo, outlined = false) {
+                findNavController().navigate(R.id.nav_trilha)
+            }
+
+            if (estado.certificado != null) {
+                addAction(getString(R.string.trilha_certificado_disponivel)) {
+                    findNavController().navigate(R.id.nav_certificado)
+                }
+            }
+
+            if (iniciou) {
+                addAction(getString(R.string.trilha_reiniciar)) {
+                    confirmarReset(repositorio, estado, config)
+                }
+            }
+        }
+
+        addAction(getString(R.string.relatos)) {
+            findNavController().navigate(R.id.nav_relatos)
+        }
+    }
+
+    private fun confirmarReset(
+        repositorio: ProgressoTrilhaRepository,
+        estado: ProgressoTrilha,
+        config: TrilhaConfig
+    ) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.trilha_reiniciar_titulo)
+            .setMessage(R.string.trilha_reiniciar_mensagem)
+            .setPositiveButton(R.string.trilha_reiniciar) { _, _ ->
+                repositorio.resetar(estado, config)
+                renderActions()
+                Snackbar.make(
+                    binding.root,
+                    R.string.trilha_reiniciar,
+                    Snackbar.LENGTH_SHORT
+                ).show()
+            }
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .show()
+    }
+
+    private fun addAction(
+        title: String,
+        outlined: Boolean = true,
+        action: (() -> Unit)? = null
+    ): MaterialButton {
+        val estilo = if (outlined) {
+            com.google.android.material.R.attr.materialButtonOutlinedStyle
+        } else {
+            com.google.android.material.R.attr.materialButtonStyle
+        }
+        return MaterialButton(requireContext(), null, estilo).apply {
             text = title
             isAllCaps = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(8) }
             if (action != null) setOnClickListener { action() }
             binding.contentActions.addView(this)
         }
     }
+
+    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density).toInt()
 
     override fun onDestroyView() {
         super.onDestroyView()

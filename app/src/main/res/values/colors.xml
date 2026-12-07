@@ -11,5 +11,10 @@
     <color name="curso_concluido_verde">#268454</color>
     <color name="quiz_correct_color">#2E7D32</color>
     <color name="quiz_incorrect_color">#C62828</color>
-    <color name="corp_primary_blue">#0D47A1</color>  <color name="corp_secondary_blue">#1565C0</color> ```
+    <color name="corp_primary_blue">#0D47A1</color>
+    <color name="corp_secondary_blue">#1565C0</color>
+    <color name="trilha_fundo">#F4F7FB</color>
+    <color name="certificado_dourado">#B8860B</color>
+    <color name="certificado_fundo">#FFFBF0</color>
+    <color name="certificado_texto">#1B2A41</color>
 </resources>
