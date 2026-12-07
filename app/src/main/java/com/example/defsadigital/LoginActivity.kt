@@ -19,7 +19,9 @@ class LoginActivity : AppCompatActivity() {
             val email = binding.emailInput.text.toString().trim()
             val password = binding.passwordInput.text.toString()
 
-            if (email.equals("seguranca@mvx.com", ignoreCase = true) && password == "admin") {
+            if (email.equals(Credenciais.EMAIL, ignoreCase = true) &&
+                password == Credenciais.senha(this)
+            ) {
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
             } else {

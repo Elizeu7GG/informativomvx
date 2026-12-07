@@ -87,16 +87,6 @@
                     tools:text="Maria da Silva" />
 
                 <TextView
-                    android:id="@+id/text_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center"
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="13sp"
-                    tools:text="E-mail: seguranca@mvx.com" />
-
-                <TextView
                     android:id="@+id/text_cpf"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -168,6 +158,15 @@
                         android:textColor="?android:attr/textColorSecondary"
                         android:textSize="13sp"
                         tools:text="Código: MVX-20261207-ABC123" />
+
+                    <TextView
+                        android:id="@+id/text_email"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="13sp"
+                        tools:text="E-mail: seguranca@mvx.com" />
 
                 </LinearLayout>
 

@@ -140,13 +140,12 @@ object CertificadoPdf {
             textSize = 11f
             color = cinza
         }
-        centralizar(canvas, email, 216f, emailPaint)
 
         if (Cpf.apenasDigitos(certificado.cpf).isNotEmpty()) {
             centralizar(
                 canvas,
                 "CPF: ${Cpf.formatar(certificado.cpf)}",
-                232f,
+                216f,
                 emailPaint
             )
         }
@@ -197,6 +196,8 @@ object CertificadoPdf {
         canvas.drawText("Emitido em: ${formatarData(certificado.emitidoEm)}", esquerda, y, detalhes)
         y += 18f
         canvas.drawText("Código: ${certificado.codigo}", esquerda, y, detalhes)
+        y += 18f
+        canvas.drawText("E-mail: $email", esquerda, y, detalhes)
 
         val rodape = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = sans

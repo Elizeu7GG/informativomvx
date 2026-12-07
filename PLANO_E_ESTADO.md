@@ -76,5 +76,14 @@ Sob o nome ficam apenas nome e CPF.
 ## 3. Registro de alterações
 
 - **07/12/2026** — Estado da seção 1 registrado em commit; documento criado.
-- **07/12/2026** — (a preencher) Implementação dos itens 2.1 e 2.2: e-mail abaixo do código no
-  certificado (tela e PDF) e troca de senha de acesso via menu lateral.
+- **07/12/2026** — Itens 2.1 e 2.2 implementados e validados no emulador:
+  - **2.1 Certificado**: e-mail movido para baixo do código (tela: `fragment_certificado.xml`;
+    PDF: `CertificadoPdf.kt`). Sob o nome ficam apenas nome e CPF. PDF gerado e compartilhado
+    sem erros ("Compartilhar PDF" → seletor de compartilhamento OK).
+  - **2.2 Trocar senha**: novo item **"Alterar senha"** no menu lateral + `Credenciais`
+    (SharedPreferences `acesso.xml`, padrão `admin`); `LoginActivity` valida contra a senha
+    salva. Validações testadas: senha atual incorreta → erro no campo; nova < 4 caracteres;
+    confirmação divergente; sucesso → snackbar "Senha alterada com sucesso.". Ciclo completo
+    testado: admin → teste123 → login com senha antiga falha ("E-mail ou senha incorretos.") →
+    login com nova OK → reversão para admin OK. Senha do emulador devolvida ao padrão `admin`.
+  - Testes unitários e build: passando.

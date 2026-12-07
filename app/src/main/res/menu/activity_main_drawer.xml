@@ -16,4 +16,11 @@
             android:title="@string/relatos" />
     </group>
 
+    <group android:id="@+id/menu_acesso">
+        <item
+            android:id="@+id/menu_alterar_senha"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="@string/menu_alterar_senha" />
+    </group>
+
 </menu>

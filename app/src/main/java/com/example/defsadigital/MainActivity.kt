@@ -1,9 +1,13 @@
 package com.example.defsadigital
 
+import android.content.DialogInterface
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.text.InputType
 import android.view.Menu
+import android.widget.EditText
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.os.bundleOf
@@ -16,7 +20,9 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.defsadigital.databinding.ActivityMainBinding
 import com.example.defsadigital.ui.relatos.RelatosFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
+import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
 
@@ -50,6 +56,11 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         navView.setNavigationItemSelectedListener { item ->
+            if (item.itemId == R.id.menu_alterar_senha) {
+                drawerLayout.closeDrawer(navView)
+                pedirNovaSenha()
+                return@setNavigationItemSelectedListener true
+            }
             if (item.itemId != navController.currentDestination?.id) {
                 // Cada item do menu abre o destino escolhido, sem restaurar telas acima dele.
                 navController.navigate(item.itemId, null, navOptions {
@@ -97,6 +108,70 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    /**
+     * "Alterar senha" do menu lateral: valida a senha atual e grava a nova
+     * no aparelho (Credenciais). O e-mail de acesso permanece fixo.
+     */
+    private fun pedirNovaSenha() {
+        val inputAtual = EditText(this).apply {
+            hint = getString(R.string.senha_atual_dica)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val inputNova = EditText(this).apply {
+            hint = getString(R.string.senha_nova_dica)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val inputConfirma = EditText(this).apply {
+            hint = getString(R.string.senha_confirma_dica)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val lateral = dp(20)
+            setPadding(lateral, dp(8), lateral, 0)
+            fun params() = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(inputAtual, params())
+            addView(inputNova, params())
+            addView(inputConfirma, params())
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.senha_dialog_titulo)
+            .setView(container)
+            .setPositiveButton(R.string.senha_salvar, null)
+            .setNegativeButton(R.string.trilha_cancelar, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val atual = inputAtual.text.toString()
+                val nova = inputNova.text.toString()
+                val confirma = inputConfirma.text.toString()
+                when {
+                    atual != Credenciais.senha(this) ->
+                        inputAtual.error = getString(R.string.senha_atual_errada)
+                    nova.length < 4 ->
+                        inputNova.error = getString(R.string.senha_curta)
+                    nova != confirma ->
+                        inputConfirma.error = getString(R.string.senha_nao_conferem)
+                    else -> {
+                        Credenciais.alterar(this, nova)
+                        dialog.dismiss()
+                        Snackbar.make(
+                            binding.root,
+                            R.string.senha_alterada,
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density).toInt()
 
     override fun onDestroy() {
         Cursos.progresso(this).unregisterOnSharedPreferenceChangeListener(progressoListener)
