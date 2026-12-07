@@ -106,3 +106,13 @@ Solicitado em 07/12/2026. Três entregas:
     testado: admin → teste123 → login com senha antiga falha ("E-mail ou senha incorretos.") →
     login com nova OK → reversão para admin OK. Senha do emulador devolvida ao padrão `admin`.
   - Testes unitários e build: passando.
+- **07/12/2026** — Item 2.4 implementado e validado no emulador:
+  - Banco SQLite `mvx.db` criado (`db/MvxDb.kt`) com as tabelas `senhas` e
+    `certificados_emitidos` (apenas codigo, nome, data e temas).
+  - Senha em hash (`db/HashSenha.kt`, HMAC-SHA256 iterado + salt); `Credenciais`
+    confere/altera via `db/SenhasRepository.kt`; migração da senha em texto
+    simples do `acesso.xml` testada (valor antigo apagado após migrar).
+  - Registro do certificado na emissão (`TrilhaFragment.registrarCertificadoNoBanco`).
+  - E2E: login com hash OK (admin → teste123 → admin, texto simples ausente do
+    banco); emissão de certificado gravou codigo/nome/data/temas no banco.
+  - Testes unitários (`HashSenhaTest`, 6 casos) e build: passando.

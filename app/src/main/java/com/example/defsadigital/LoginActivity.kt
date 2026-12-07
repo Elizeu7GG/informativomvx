@@ -20,7 +20,7 @@ class LoginActivity : AppCompatActivity() {
             val password = binding.passwordInput.text.toString()
 
             if (email.equals(Credenciais.EMAIL, ignoreCase = true) &&
-                password == Credenciais.senha(this)
+                Credenciais.confere(this, password)
             ) {
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()

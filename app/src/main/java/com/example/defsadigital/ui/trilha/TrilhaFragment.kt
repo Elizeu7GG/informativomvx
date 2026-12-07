@@ -33,6 +33,8 @@ import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
 import com.example.defsadigital.databinding.CardQuestaoTrilhaBinding
 import com.example.defsadigital.databinding.FragmentTrilhaBinding
+import com.example.defsadigital.db.CertificadosRepository
+import com.example.defsadigital.trilha.Certificado
 import com.example.defsadigital.trilha.Cpf
 import com.example.defsadigital.trilha.ProgressoTrilha
 import com.example.defsadigital.trilha.ProgressoTrilhaRepository
@@ -664,7 +666,26 @@ class TrilhaFragment : Fragment() {
         )
         estado = novo
         repositorio?.salvarSincrono(novo)
+        registrarCertificadoNoBanco(novo)
         findNavController().navigate(R.id.nav_certificado)
+    }
+
+    /**
+     * Registra o certificado emitido no banco local (tabela
+     * `certificados_emitidos`): apenas codigo, nome, data e temas abordados.
+     */
+    private fun registrarCertificadoNoBanco(estado: ProgressoTrilha) {
+        val certificado = estado.certificado ?: return
+        val cfg = config ?: return
+        val temas = cfg.ordem.mapNotNull { chave ->
+            ContentRepository.getConteudoPorChave(chave)?.titulo
+        }.joinToString("; ")
+        CertificadosRepository(requireContext()).registrar(
+            codigo = certificado.codigo,
+            nome = certificado.nome,
+            data = certificado.emitidoEm,
+            temas = temas
+        )
     }
 
     private fun confirmarRefazer() {

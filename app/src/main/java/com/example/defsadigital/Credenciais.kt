@@ -1,30 +1,27 @@
 package com.example.defsadigital
 
 import android.content.Context
+import com.example.defsadigital.db.SenhasRepository
 
 /**
  * Credenciais de acesso do MVP.
  *
  * O e-mail e fixo; a senha pode ser alterada pelo colaborador a qualquer
- * momento (menu lateral "Alterar senha") e fica salva no aparelho.
- * Premissa registrada em PLANO_E_ESTADO.md: texto simples enquanto o app e
- * offline/MVP; futuro: hash da senha + autenticacao real.
+ * momento (menu lateral "Alterar senha") e fica salva no banco local
+ * (`mvx.db`, tabela `senhas`) **apenas em hash** — ver PLANO_E_ESTADO.md
+ * secao 2.4. A senha padrao continua `admin`.
  */
 object Credenciais {
 
     const val EMAIL = "seguranca@mvx.com"
     const val SENHA_PADRAO = "admin"
 
-    private const val PREFS = "acesso"
-    private const val CHAVE_SENHA = "senha"
+    /** Confere a senha digitada contra o hash gravado no banco. */
+    fun confere(context: Context, senhaDigitada: String): Boolean =
+        SenhasRepository(context).confere(EMAIL, senhaDigitada)
 
-    fun senha(context: Context): String =
-        prefs(context).getString(CHAVE_SENHA, SENHA_PADRAO) ?: SENHA_PADRAO
-
+    /** Grava a nova senha (já com hash) no banco. */
     fun alterar(context: Context, novaSenha: String) {
-        prefs(context).edit().putString(CHAVE_SENHA, novaSenha).apply()
+        SenhasRepository(context).alterar(EMAIL, novaSenha)
     }
-
-    private fun prefs(context: Context) =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }

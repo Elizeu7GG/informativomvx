@@ -150,7 +150,7 @@ class MainActivity : AppCompatActivity() {
                 val nova = inputNova.text.toString()
                 val confirma = inputConfirma.text.toString()
                 when {
-                    atual != Credenciais.senha(this) ->
+                    !Credenciais.confere(this, atual) ->
                         inputAtual.error = getString(R.string.senha_atual_errada)
                     nova.length < 4 ->
                         inputNova.error = getString(R.string.senha_curta)
