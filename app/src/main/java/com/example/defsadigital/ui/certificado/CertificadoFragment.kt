@@ -133,7 +133,8 @@ class CertificadoFragment : Fragment() {
     private fun temasDoCertificado(certificado: Certificado, ordem: List<String>): List<String> {
         return certificado.temas
             ?: CertificadosRepository(requireContext()).buscarTemas(certificado.codigo)
-            ?: ordem.map { ContentRepository.getConteudoPorChave(it)?.titulo ?: it }
+            ?: ordem.filter { it != "marco_civil" }
+                .map { ContentRepository.getConteudoPorChave(it)?.titulo ?: it }
     }
 
     private fun voltarAoInicio() {

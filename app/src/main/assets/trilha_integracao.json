@@ -22,6 +22,7 @@
     "seguranca_fisica",
     "backup_corp",
     "incidentes",
+    "marco_civil",
     "gibi"
   ],
   "questoes_por_tema": {
@@ -41,6 +42,7 @@
     "seguranca_fisica": [0, 1],
     "backup_corp": [0, 1],
     "incidentes": [0, 1],
+    "marco_civil": [0, 1, 2],
     "gibi": [0]
   }
 }

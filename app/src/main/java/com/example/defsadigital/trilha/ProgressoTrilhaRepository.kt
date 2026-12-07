@@ -49,6 +49,15 @@ class ProgressoTrilhaRepository(context: Context) {
         } else {
             salvo
         }
+        if (usuario == null && salvo != null && estado.temasSelecionados == null &&
+            estado.temas.isNotEmpty() && "marco_civil" !in estado.temas
+        ) {
+            val anteriores = config.ordem.filter { it in estado.temas }
+            if (anteriores.isNotEmpty()) {
+                estado = estado.copy(temasSelecionados = anteriores)
+                salvarSincrono(estado)
+            }
+        }
         if (usuario != null && estado.temasSelecionados != usuario.temas) {
             estado = ProgressoTrilha(
                 colaborador = estado.colaborador,

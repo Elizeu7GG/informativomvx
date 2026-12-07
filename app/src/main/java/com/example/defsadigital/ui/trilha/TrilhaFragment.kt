@@ -199,6 +199,7 @@ class TrilhaFragment : Fragment() {
         binding.buttonIrQuestoes.isVisible = true
         binding.cardQuestao1.root.isVisible = true
         binding.cardQuestao2.root.isVisible = true
+        binding.cardQuestao3.root.isVisible = false
 
         val concluidos = TrilhaEngine.temasConcluidos(estadoAtual, cfg)
         binding.textProgresso.text = getString(
@@ -214,13 +215,23 @@ class TrilhaFragment : Fragment() {
         carregarImagem(conteudo.chave_imagem)
 
         val tema = estadoAtual.tema(chave)
-        val progresso1 = progressoDaQuestao(tema, chave, 0)
-        val progresso2 = progressoDaQuestao(tema, chave, 1)
-        val fechada1 = progresso1.encerrada(cfg.tentativasPorQuestao)
-        val fechada2 = progresso2.encerrada(cfg.tentativasPorQuestao)
-
-        renderQuestao(0, binding.cardQuestao1, questoes[0], progresso1, bloqueada = false, encerrada = fechada1)
-        renderQuestao(1, binding.cardQuestao2, questoes[1], progresso2, bloqueada = !fechada1, encerrada = fechada2)
+        val cards = listOf(binding.cardQuestao1, binding.cardQuestao2, binding.cardQuestao3)
+        val totalQuestoes = cfg.indicesDoTema(chave).size
+        cards.forEachIndexed { slot, card ->
+            if (slot >= totalQuestoes) {
+                card.root.isVisible = false
+            } else {
+                val progresso = progressoDaQuestao(tema, chave, slot)
+                val anteriorEncerrada = slot == 0 ||
+                    progressoDaQuestao(tema, chave, slot - 1).encerrada(cfg.tentativasPorQuestao)
+                renderQuestao(
+                    slot, card, questoes[slot], progresso,
+                    bloqueada = !anteriorEncerrada,
+                    encerrada = progresso.encerrada(cfg.tentativasPorQuestao),
+                    totalQuestoes = totalQuestoes
+                )
+            }
+        }
 
         binding.cardConclusao.isVisible = tema.concluido
         if (tema.concluido) {
@@ -341,12 +352,13 @@ class TrilhaFragment : Fragment() {
         questao: QuestaoConfig,
         progresso: QuestaoProgresso,
         bloqueada: Boolean,
-        encerrada: Boolean
+        encerrada: Boolean,
+        totalQuestoes: Int
     ) {
         val limite = config?.tentativasPorQuestao ?: 4
         card.root.isVisible = true
         card.root.alpha = if (bloqueada) 0.55f else 1f
-        card.textQuestaoTitulo.text = getString(R.string.trilha_questao_titulo, slot + 1, 2)
+        card.textQuestaoTitulo.text = getString(R.string.trilha_questao_titulo, slot + 1, totalQuestoes)
 
         card.textTentativa.text = when {
             bloqueada -> getString(R.string.trilha_aguardando)
@@ -414,7 +426,7 @@ class TrilhaFragment : Fragment() {
         card.buttonAcao.isEnabled = !bloqueada
         card.buttonAcao.text = when {
             bloqueada -> getString(R.string.trilha_responder)
-            encerrada && slot == 0 -> getString(R.string.trilha_proxima_questao)
+            encerrada && slot < totalQuestoes - 1 -> getString(R.string.trilha_proxima_questao)
             encerrada -> getString(
                 if (ehUltimoTema()) R.string.trilha_ver_resultado else R.string.trilha_ver_conclusao
             )
@@ -423,7 +435,7 @@ class TrilhaFragment : Fragment() {
         card.buttonAcao.setOnClickListener {
             when {
                 bloqueada -> Unit
-                encerrada && slot == 0 -> rolarParaQuestao(1)
+                encerrada && slot < totalQuestoes - 1 -> rolarParaQuestao(slot + 1)
                 encerrada -> mostrarConclusao()
                 else -> processarResposta(slot, card, questao)
             }
@@ -439,6 +451,7 @@ class TrilhaFragment : Fragment() {
         binding.cardErro.isVisible = false
         binding.cardQuestao1.root.isVisible = false
         binding.cardQuestao2.root.isVisible = false
+        binding.cardQuestao3.root.isVisible = false
         binding.cardConclusao.isVisible = false
         binding.cardResultado.isVisible = true
         binding.imageBanner.isVisible = false
@@ -520,6 +533,7 @@ class TrilhaFragment : Fragment() {
         binding.textCorpo.isVisible = false
         binding.cardQuestao1.root.isVisible = false
         binding.cardQuestao2.root.isVisible = false
+        binding.cardQuestao3.root.isVisible = false
         binding.cardConclusao.isVisible = false
         binding.cardResultado.isVisible = false
     }
@@ -591,20 +605,20 @@ class TrilhaFragment : Fragment() {
             )
         }
 
+        val cfg = config ?: return
+        val estadoAtual = estado ?: return
+        val chave = cfg.ordem[estadoAtual.temaAtual]
+        val ultimoSlot = cfg.indicesDoTema(chave).lastIndex
         card.buttonAcao.text = when {
-            resultado.acertou && slot == 0 -> getString(R.string.trilha_proxima_questao)
-            resultado.acertou && slot == 1 -> getString(
-                if (ehUltimoTema()) R.string.trilha_ver_resultado else R.string.trilha_ver_conclusao
-            )
             resultado.podeTentarNovamente -> getString(R.string.trilha_tentar_novamente)
-            slot == 0 -> getString(R.string.trilha_proxima_questao)
+            slot < ultimoSlot -> getString(R.string.trilha_proxima_questao)
             else -> getString(
                 if (ehUltimoTema()) R.string.trilha_ver_resultado else R.string.trilha_ver_conclusao
             )
         }
         card.buttonAcao.isEnabled = true
 
-        if (resultado.acertou && slot == 1) {
+        if (resultado.acertou && slot == ultimoSlot) {
             rolarParaConclusao()
         }
     }
@@ -832,6 +846,7 @@ class TrilhaFragment : Fragment() {
         binding.cardConclusao.isVisible = false
         binding.cardQuestao1.root.isVisible = false
         binding.cardQuestao2.root.isVisible = false
+        binding.cardQuestao3.root.isVisible = false
         binding.buttonIrQuestoes.isVisible = false
         binding.imageBanner.isVisible = true
         binding.textProgresso.isVisible = true
@@ -910,8 +925,12 @@ class TrilhaFragment : Fragment() {
         return tema.questoes.find { it.indice == indice } ?: QuestaoProgresso(indice = indice)
     }
 
-    private fun cardDoSlot(slot: Int): CardQuestaoTrilhaBinding =
-        if (slot == 0) binding.cardQuestao1 else binding.cardQuestao2
+    private fun cardDoSlot(slot: Int): CardQuestaoTrilhaBinding = when (slot) {
+        0 -> binding.cardQuestao1
+        1 -> binding.cardQuestao2
+        2 -> binding.cardQuestao3
+        else -> error("Questão inválida: $slot")
+    }
 
     private fun opcaoSelecionada(group: RadioGroup): Int? {
         val id = group.checkedRadioButtonId

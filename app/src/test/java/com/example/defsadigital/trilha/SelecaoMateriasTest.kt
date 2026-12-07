@@ -49,4 +49,20 @@ class SelecaoMateriasTest {
         assertEquals(listOf("Gibi"), novo.certificado?.temas)
         assertTrue(novo.certificadoDaTentativa)
     }
+    @Test fun temaComTresQuestoesExigeTodasAntesDeConcluir() {
+        val config = TrilhaConfig(
+            titulo = "Marco Civil",
+            ordem = listOf("marco_civil"),
+            questoesPorTema = mapOf("marco_civil" to listOf(0, 1, 2))
+        )
+        var estado = TrilhaEngine.normalizar(ProgressoTrilha(), config)
+        repeat(2) { slot ->
+            estado = TrilhaEngine.registrarTentativa(estado, config, "marco_civil", slot, 0, 0).estado
+        }
+        assertFalse(TrilhaEngine.trilhaConcluida(estado, config))
+        estado = TrilhaEngine.registrarTentativa(estado, config, "marco_civil", 2, 0, 0).estado
+        assertTrue(TrilhaEngine.trilhaConcluida(estado, config))
+        assertEquals(3, TrilhaEngine.resultado(estado, config).total)
+    }
+
 }

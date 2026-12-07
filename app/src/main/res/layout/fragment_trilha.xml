@@ -94,6 +94,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp" />
 
+        <include
+            android:id="@+id/card_questao_3"
+            layout="@layout/card_questao_trilha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_conclusao"
             android:layout_width="match_parent"

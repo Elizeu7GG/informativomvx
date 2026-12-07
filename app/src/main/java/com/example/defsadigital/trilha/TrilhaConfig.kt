@@ -41,12 +41,12 @@ data class TrilhaConfig(
     companion object {
         const val VERSAO_ATUAL = 1
 
-        /** 16 temas de conteudo + o gibi como tema final (17). */
-        const val TEMAS_ESPERADOS = 17
+        /** 17 temas de conteudo + o gibi como tema final (18). */
+        const val TEMAS_ESPERADOS = 18
 
-        /** Cada tema tem entre 1 e 2 questoes; o gibi traz 1 (o exercicio do Pix). */
+        /** Cada tema tem entre 1 e 3 questoes; o gibi traz 1 (o exercicio do Pix). */
         const val QUESTOES_MIN_POR_TEMA = 1
-        const val QUESTOES_POR_TEMA = 2
+        const val QUESTOES_POR_TEMA = 3
     }
 }
 

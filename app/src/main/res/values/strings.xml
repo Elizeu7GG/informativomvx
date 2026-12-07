@@ -64,7 +64,7 @@
     <string name="trilha_tentativa">Tentativa %1$d de %2$d</string>
     <string name="trilha_acerto_tentativa">Acerto na tentativa %1$d de %2$d</string>
     <string name="trilha_encerrada_tentativas">Encerrada após %1$d tentativas</string>
-    <string name="trilha_aguardando">Aguardando a questão 1</string>
+    <string name="trilha_aguardando">Aguardando a questão anterior</string>
     <string name="trilha_encerrada_sem_acerto">Incorreto nas 4 tentativas. A resposta correta foi revelada.</string>
     <string name="trilha_responder">Responder</string>
     <string name="trilha_tentar_novamente">Tentar novamente</string>
@@ -72,7 +72,7 @@
     <string name="trilha_ver_conclusao">Ver conclusão do tema</string>
     <string name="trilha_concluir_tema">Concluir tema</string>
     <string name="trilha_opcao_correta">%1$s (correta)</string>
-    <string name="trilha_bloqueio">Responda a questão 1 para liberar.</string>
+    <string name="trilha_bloqueio">Responda à questão anterior para liberar.</string>
     <string name="trilha_selecionar">Selecione uma alternativa.</string>
     <string name="trilha_correto">Correto!</string>
     <string name="trilha_incorreto">Incorreto. Tentativa %1$d de %2$d.</string>

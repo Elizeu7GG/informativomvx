@@ -65,12 +65,16 @@ class TrilhaConfigAssetTest {
         ) { bancos[it].orEmpty() }
 
         assertTrue(resultado.mensagem, resultado.valido)
-        assertEquals(17, config.ordem.size)
-        assertEquals(17, config.ordem.distinct().size)
-        assertEquals(33, config.totalQuestoes)
-        assertEquals(24, config.minimoAcertos)
+        assertEquals(18, config.ordem.size)
+        assertEquals(18, config.ordem.distinct().size)
+        assertEquals(36, config.totalQuestoes)
+        assertEquals(26, config.minimoAcertos)
         config.ordem.forEach { chave ->
-            val esperadas = if (chave == "gibi") 1 else 2
+            val esperadas = when (chave) {
+                "gibi" -> 1
+                "marco_civil" -> 3
+                else -> 2
+            }
             assertEquals("Tema $chave", esperadas, config.indicesDoTema(chave).size)
         }
     }

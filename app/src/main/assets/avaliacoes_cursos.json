@@ -118,5 +118,37 @@
     {"pergunta":"Por que o procedimento orienta a não reiniciar o equipamento isolado?","opcoes":["Para preservar possíveis evidências em memória","Para garantir que o equipamento continue sendo usado","Para que todos os aplicativos sejam atualizados"],"resposta_correta":0},
     {"pergunta":"Qual canal o procedimento recomenda para avisar a equipe responsável em uma emergência?","opcoes":["Enviar mensagem a partir da conta possivelmente comprometida","Ligar para o ramal indicado do Help Desk ou CSIRT","Aguardar o atendimento periódico de TI"],"resposta_correta":1},
     {"pergunta":"Quais informações ajudam no primeiro contato?","opcoes":["Apenas a marca do computador","Apenas a senha usada na última sessão","Seu nome, localização e o que aconteceu"],"resposta_correta":2}
+  ],
+  "marco_civil": [
+    {
+      "pergunta": "O que o Marco Civil da Internet protege entre os direitos dos usuários?",
+      "opcoes": [
+        "Privacidade, dados pessoais e sigilo das comunicações",
+        "A divulgação livre das senhas dos clientes",
+        "O acesso irrestrito de qualquer pessoa aos registros"
+      ],
+      "resposta_correta": 0,
+      "feedback": "A lei protege a privacidade, os dados pessoais e o sigilo das comunicações."
+    },
+    {
+      "pergunta": "Qual é o prazo de guarda dos registros de conexão pelo administrador de sistema autônomo, conforme o art. 13?",
+      "opcoes": [
+        "Um ano, sob sigilo e em ambiente controlado e seguro",
+        "Seis meses, publicados para consulta",
+        "A lei proíbe guardar registros de conexão"
+      ],
+      "resposta_correta": 0,
+      "feedback": "O art. 13 estabelece um ano para os registros de conexão, nos termos da lei e do regulamento."
+    },
+    {
+      "pergunta": "Ao fornecer conexão, o provedor pode guardar registros de quais aplicações de internet o cliente acessou?",
+      "opcoes": [
+        "Sim, sempre que um funcionário quiser",
+        "Não, o art. 14 veda essa guarda na provisão de conexão",
+        "Sim, desde que os mantenha por um ano"
+      ],
+      "resposta_correta": 1,
+      "feedback": "O art. 14 veda a guarda de registros de acesso a aplicações na provisão de conexão."
+    }
   ]
 }

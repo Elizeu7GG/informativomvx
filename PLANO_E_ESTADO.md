@@ -179,3 +179,15 @@ anteriores. A trilha completa terá 18 temas e 36 questões.
   concluída com 4/4, certificado emitido, conteúdo exibido e PDF de duas páginas
   verificado. A conta e o certificado são dados fictícios de teste.
   O APK de teste usa identificador separado para preservar o app instalado.
+
+- **07/12/2026** - Marco Civil da Internet adicionado à trilha antes do gibi,
+  com conteúdo compacto e três perguntas sobre direitos, registros de conexão
+  e registros de acesso a aplicações. Fontes: Lei nº 12.965/2014, artigos
+  3º, 5º, 7º, 9º, 10, 13 e 14
+  (https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm).
+  A trilha completa tem 18 temas e 36 questões, mínimo de 26 acertos.
+  Prova de usuário específico preserva as matérias atribuídas.
+  Validação: 27 testes JVM e APK debug compilado; no emulador o administrador
+  cadastrou usuário de teste com Marco Civil, e o usuário concluiu as três
+  questões e emitiu certificado com o novo tema. Foi criado o usuário fictício
+  Teste Marco para essa verificação.
