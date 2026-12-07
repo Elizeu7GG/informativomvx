@@ -57,6 +57,29 @@ App offline de integração/reintegração em Segurança da Informação da Mund
 
 ---
 
+### 1.5 Estado após as entregas de perfis e Marco Civil (07/12/2026, fim do dia)
+
+- Trilha completa com **18 temas e 36 questões** (Marco Civil é o tema 17, com 3 questões;
+  o gibi é o tema 18, com 1): aprovação com 70% = **26 acertos**. `TEMAS_ESPERADOS = 18`.
+- **Perfis no mesmo aparelho**: administrador (`seguranca@mvx.com`/`admin`) cadastra pessoas
+  (nome + senha), escolhe/edita as matérias da prova e redefine a senha; cada colaborador vê
+  **apenas** as matérias atribuídas (trilha, home e certificado filtrados) e troca a própria
+  senha. Progresso isolado por usuário (`trilha_progresso_usuario_<id>`); o admin mantém a
+  demonstração da trilha completa.
+- Banco SQLite `mvx.db` (senhas em hash, certificados emitidos, usuários) e certificado com
+  somente as matérias da pessoa.
+- **Validado no emulador nesta data** (conta fictícia "Maria", 1 matéria):
+  - cabeçalho **"Tema 1 de 1 · 0 de 1 temas concluídos"**, só Marco Civil na tela;
+  - 3 questões respondidas (3/3, APTO), resultado "1 de 1 temas" e certificado com
+    "1 temas / 3 questões" e "Conteúdo estudado: • Marco Civil da Internet";
+  - edição da prova (1 → 2 matérias → 1) refletida na home/trilha, com aviso de reinício e
+    certificado anterior preservado;
+  - troca de senha pelo próprio usuário e redefinição pelo admin, com login pela senha nova.
+  - O relato "Tema 1 de 18" **não reproduziu** nesta build: a tela com 18 temas é a
+    demonstração do administrador; o print anterior veio de build antiga/outro ambiente.
+
+---
+
 ## 2. Plano (próximas mudanças — solicitadas em 07/12/2026)
 
 ### 2.1 Certificado: e-mail abaixo do código
@@ -191,3 +214,15 @@ anteriores. A trilha completa terá 18 temas e 36 questões.
   cadastrou usuário de teste com Marco Civil, e o usuário concluiu as três
   questões e emitiu certificado com o novo tema. Foi criado o usuário fictício
   Teste Marco para essa verificação.
+
+- **07/12/2026** - Validação de fechamento do relato "colaborador com 1 matéria vê 18":
+  a build atual (HEAD `955473e`) **não reproduz o problema**. Com a conta fictícia
+  "Maria" (somente Marco Civil): home "0 de 1", trilha "Tema 1 de 1 · 0 de 1",
+  conteúdo/questões só de Marco Civil, resultado "1 de 1 temas", 3/3 APTO e
+  certificado "1 temas / 3 questões" com "Conteúdo estudado: • Marco Civil da Internet".
+  O print "Tema 1 de 18" corresponde à demonstração do administrador (trilha completa)
+  ou a build antiga do outro ambiente; nenhuma alteração de código foi necessária.
+  Também testados e aprovados: editar prova de usuário (1→2→1 matérias, com reinício
+  e preservação do certificado), redefinir senha pelo admin, trocar a própria senha
+  e as 3 questões do Marco Civil. Testes JVM e build seguem passando (caches Gradle
+  limpos; o ClassNotFoundException anterior era lixo de cache do caminho antigo X:).
