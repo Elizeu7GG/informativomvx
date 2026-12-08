@@ -253,3 +253,11 @@ telas trilha, home e certificado; confirmação da legibilidade e retorno ao cla
   Autenticação via Git Credential Manager; autor dos novos commits `Elizeu7GG
   <145924323+Elizeu7GG@users.noreply.github.com>`. Verificado: `git ls-remote origin main`
   = `git rev-parse HEAD`.
+
+- **08/12/2026** - Item 2.8 implementado: `App.kt` (Application) chama
+  `AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO)` e foi registrada no
+  `AndroidManifest.xml` (`android:name=".App"`). Validado no emulador com o sistema
+  em modo noite (`cmd uimode night yes`): home, trilha (conteúdo e questões),
+  resultado e certificado exibem texto escuro sobre fundo claro — legíveis; o
+  cenário relatado em celular real (letra branca sobre fundo claro) não ocorre mais.
+  Emulador devolvido ao modo claro. Testes unitários e build: passando.
