@@ -164,6 +164,21 @@ demonstração e certificado. A interface da trilha deve exibir três questões
 sequenciais quando o tema as exigir. Preservar os progressos e certificados
 anteriores. A trilha completa terá 18 temas e 36 questões.
 
+### 2.8 Forçar tema claro (correção do modo escuro)
+
+Relatado em celular real (08/12/2026): com o aparelho em modo escuro, a trilha e o
+certificado mostram **letra branca sobre fundo claro** (ilegível). Causa: tema
+`DayNight` + `values-night/themes.xml` clareando os textos, enquanto os layouts
+mantêm fundos claros fixos (`trilha_fundo`, branco no login).
+
+**Decisão (opção A do proprietário)**: forçar o modo claro no app com
+`AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO)` na classe `Application`
+(`App.kt`) registrada no manifest. O desenho do app é claro; suporte a escuro fica
+para uma fase futura.
+
+Validação prevista: emulador em modo noite (`adb shell cmd uimode night yes`) nas
+telas trilha, home e certificado; confirmação da legibilidade e retorno ao claro.
+
 ---
 
 ## 3. Registro de alterações
