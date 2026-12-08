@@ -54,6 +54,10 @@ App offline de integração/reintegração em Segurança da Informação da Mund
 
 - Branch `main`; baseline `4097ab3` (tag `baseline-2026-12-07`).
 - Este commit registra todo o estado descrito acima **antes** das próximas mudanças.
+- **Fork publicado em 07/12/2026**: remote `origin` =
+  `https://github.com/Elizeu7GG/informativomvx.git`, branch `main` no commit `2706211`
+  (o histórico local substituiu os uploads antigos do fork; o PR #1 para
+  `AlissonK22/informativomvx` já estava fechado). Autor dos novos commits: `Elizeu7GG`.
 
 ---
 
@@ -226,3 +230,11 @@ anteriores. A trilha completa terá 18 temas e 36 questões.
   e preservação do certificado), redefinir senha pelo admin, trocar a própria senha
   e as 3 questões do Marco Civil. Testes JVM e build seguem passando (caches Gradle
   limpos; o ClassNotFoundException anterior era lixo de cache do caminho antigo X:).
+
+- **07/12/2026** - Publicação no GitHub: `origin` configurado para
+  `https://github.com/Elizeu7GG/informativomvx.git` e `main` enviada com
+  `--force-with-lease` (commit `2706211`), substituindo o histórico de uploads do fork.
+  O PR #1 do fork para `AlissonK22/informativomvx` já estava fechado, então não foi afetado.
+  Autenticação via Git Credential Manager; autor dos novos commits `Elizeu7GG
+  <145924323+Elizeu7GG@users.noreply.github.com>`. Verificado: `git ls-remote origin main`
+  = `git rev-parse HEAD`.
