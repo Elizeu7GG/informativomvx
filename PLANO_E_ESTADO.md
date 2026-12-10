@@ -179,6 +179,17 @@ para uma fase futura.
 Validação prevista: emulador em modo noite (`adb shell cmd uimode night yes`) nas
 telas trilha, home e certificado; confirmação da legibilidade e retorno ao claro.
 
+### 2.9 Vídeo de encerramento no fim das provas
+
+Solicitado em 10/12/2026: exibir o vídeo institucional
+(`Mundivox 2026.mp4`, 121 MB) no fim das provas, na tela de resultado da trilha.
+
+Implementação: o arquivo entra no app em `res/raw` (`mundivox_2026.mp4`), tocado
+por uma nova `VideoActivity` com `VideoView`, controles do sistema e botão de
+fechar. Na tela de resultado (`card_resultado` de `fragment_trilha.xml`) aparece o
+botão **“Assistir vídeo de encerramento”** sempre que o resultado é exibido. O
+APK cresce para ~150 MB: o vídeo fica dentro do app, sem servidor e sem rede.
+
 ---
 
 ## 3. Registro de alterações
