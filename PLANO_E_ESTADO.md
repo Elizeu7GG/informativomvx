@@ -272,3 +272,19 @@ APK cresce para ~150 MB: o vídeo fica dentro do app, sem servidor e sem rede.
   resultado e certificado exibem texto escuro sobre fundo claro — legíveis; o
   cenário relatado em celular real (letra branca sobre fundo claro) não ocorre mais.
   Emulador devolvido ao modo claro. Testes unitários e build: passando.
+
+- **10/12/2026** - Item 2.9 implementado: o vídeo institucional entrou no app em
+  `app/src/main/res/raw/mundivox_2026.mp4` (121 MB, dentro do APK — sem servidor);
+  nova `VideoActivity` com `VideoView`, controles do sistema e botão “Fechar”;
+  botão **“Assistir vídeo de encerramento”** no cartão de resultado
+  (`fragment_trilha.xml`), visível sempre que o resultado é exibido. Validado no
+  emulador (Maria, trilha concluída): resultado mostra o botão, o vídeo toca e
+  “Fechar” devolve ao resultado; telas anteriores seguem intactas. APK final
+  ~152,7 MB. Build e testes unitários passando (os testes JVM rodam pelo caminho
+  `X:`; no caminho `D:` o Gradle reage com `ClassNotFoundException` de cache —
+  mesmo artefato de ambiente já registrado em 07/12).
+  Observação de publicação: o GitHub rejeita pushes com arquivo acima de 100 MB
+  por arquivo (o vídeo tem 121 MB), então o `mundivox_2026.mp4` ficou fora do git
+  via `.gitignore` e é distribuído junto com o APK; o clone do fork traz o
+  código e a UI do vídeo, bastando recolocar o arquivo em `res/raw` para builds
+  com vídeo. O commit local foi refeito sem o binário antes do push.

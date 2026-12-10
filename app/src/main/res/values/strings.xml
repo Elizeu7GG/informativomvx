@@ -91,6 +91,10 @@
     <string name="trilha_abrir_certificado">Abrir certificado</string>
     <string name="trilha_refazer">Refazer trilha</string>
     <string name="trilha_voltar_inicio">Voltar ao início</string>
+    <string name="trilha_ver_video">Assistir vídeo de encerramento</string>
+    <string name="video_titulo">Mundivox 2026</string>
+    <string name="video_fechar">Fechar</string>
+    <string name="video_erro">Não foi possível reproduzir o vídeo.</string>
     <string name="trilha_sair_titulo">Sair da trilha?</string>
     <string name="trilha_sair_mensagem">Seu progresso será salvo. Você poderá continuar depois.</string>
     <string name="trilha_sair_confirmar">Sair</string>

@@ -2,6 +2,7 @@ package com.example.defsadigital.ui.trilha
 
 import android.annotation.SuppressLint
 import android.content.DialogInterface
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -32,6 +33,7 @@ import com.bumptech.glide.Glide
 import com.example.defsadigital.ContentRepository
 import com.example.defsadigital.R
 import com.example.defsadigital.Sessao
+import com.example.defsadigital.VideoActivity
 import com.example.defsadigital.databinding.CardQuestaoTrilhaBinding
 import com.example.defsadigital.databinding.FragmentTrilhaBinding
 import com.example.defsadigital.db.CertificadosRepository
@@ -496,6 +498,7 @@ class TrilhaFragment : Fragment() {
         )
 
         binding.buttonCertificado.isVisible = resultado.aprovado
+        binding.buttonVideo.isVisible = true
         binding.buttonCertificado.text = getString(
             if (estadoAtual.certificado != null && estadoAtual.certificadoDaTentativa) {
                 R.string.trilha_abrir_certificado
@@ -653,6 +656,10 @@ class TrilhaFragment : Fragment() {
         bloquearAutoAvanco = false
         render()
         binding.scrollTrilha.smoothScrollTo(0, 0)
+    }
+
+    private fun abrirVideo() {
+        startActivity(Intent(requireContext(), VideoActivity::class.java))
     }
 
     private fun emitirCertificado() {
@@ -897,6 +904,7 @@ class TrilhaFragment : Fragment() {
         binding.buttonIrQuestoes.setOnClickListener { rolarParaQuestao(0) }
         binding.buttonProximoTema.setOnClickListener { abrirProximoTema() }
         binding.buttonCertificado.setOnClickListener { emitirCertificado() }
+        binding.buttonVideo.setOnClickListener { abrirVideo() }
         binding.buttonRefazer.setOnClickListener { confirmarRefazer() }
         binding.buttonInicio.setOnClickListener { irParaInicio() }
         binding.buttonErroInicio.setOnClickListener { irParaInicio() }

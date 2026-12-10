@@ -215,6 +215,16 @@
                     tools:visibility="visible" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_video"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/trilha_ver_video"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_refazer"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="match_parent"

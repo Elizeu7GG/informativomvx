@@ -14,3 +14,12 @@ local.properties
 *.jks
 *.keystore
 keystore.properties
+
+# Cache do Kotlin (artefato de build, não faz parte do app)
+.kotlin/
+
+# Vídeo institucional (121 MB): o GitHub rejeita arquivos acima de 100 MB por
+# push (pre-receive hook). Ele fica FORA do git e é distribuído junto com o
+# APK; para compilar com o vídeo, coloque o arquivo em
+# app/src/main/res/raw/mundivox_2026.mp4 (código e UI já esperam esse caminho).
+app/src/main/res/raw/mundivox_2026.mp4
