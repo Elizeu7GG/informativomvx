@@ -39,10 +39,10 @@ O objetivo é fornecer aos colaboradores um guia de referência prático e uma f
 
 ## 🚀 Como Executar o Projeto
 
-1. Para executar a edição com o gibi, extraia o projeto do ZIP ou aplique o patch à versão de origem. O repositório de origem está disponível em
+1. Para obter esta versão com o gibi e o vídeo, clone o fork:
 
 &#x20;   ```bash
-    git clone https://github.com/Alissonk22/informativomvx.git
+    git clone https://github.com/Elizeu7GG/informativomvx.git
     ```
 
 2. Abra a pasta que contém `settings.gradle.kts` no **Android Studio** com suporte ao Android Gradle Plugin 8.9.1.
@@ -87,8 +87,17 @@ A edição do projeto para a Mundivox preserva os créditos do código-base a Th
 
 ### História em quadrinhos
 
-O gibi **A ligação das 8h47** é o tema final (tema 17) da Trilha de Integração e Reintegração e não tem mais acesso solto no app: ele é aberto dentro da trilha. O leitor funciona offline. As cinco cenas trazem balões em texto e quadros adaptados à tela, com navegação Anterior/Próxima. O app lembra a cena e a posição de leitura. O exercício do Pix no fim do gibi é validado pela engine da trilha (até 4 tentativas, como nas demais questões) e entra na pontuação final: ao concluir o tema, o colaborador vê o resultado da trilha e pode emitir o certificado. Ao concluir, o leitor pode salvar uma sugestão no aparelho.
+O gibi **A ligação das 8h47** é o tema final (tema 18) da Trilha de Integração e Reintegração e não tem mais acesso solto no app: ele é aberto dentro da trilha. O leitor funciona offline. As cinco cenas trazem balões em texto e quadros adaptados à tela, com navegação Anterior/Próxima. O app lembra a cena e a posição de leitura. O exercício do Pix no fim do gibi é validado pela engine da trilha (até 4 tentativas, como nas demais questões) e entra na pontuação final: ao concluir o tema, o colaborador vê o resultado da trilha e pode emitir o certificado. Ao concluir, o leitor pode salvar uma sugestão no aparelho.
 
+### Vídeo de encerramento
+
+O vídeo institucional está versionado em três partes na pasta `midia/video-encerramento`. Antes de compilar no Windows, na pasta do projeto execute:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reconstruir-video.ps1
+```
+
+O script reúne as partes, verifica a integridade e cria `app/src/main/res/raw/mundivox_2026.mp4`. Caso já exista um vídeo diferente nesse caminho, ele interrompe o processo sem sobrescrevê-lo. O MP4 reconstruído fica fora do Git; as partes permanecem no repositório. O aplicativo inclui o vídeo no APK e permite assisti-lo offline pela tela de resultado da trilha.
 ## 📝 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo `LICENSE.md` para mais detalhes.

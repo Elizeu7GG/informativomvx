@@ -6,3 +6,5 @@
 *.webp binary
 *.gif binary
 *.jar binary
+
+/midia/video-encerramento/*.parte* binary
