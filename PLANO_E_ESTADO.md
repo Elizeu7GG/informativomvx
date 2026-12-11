@@ -288,3 +288,9 @@ APK cresce para ~150 MB: o vídeo fica dentro do app, sem servidor e sem rede.
   via `.gitignore` e é distribuído junto com o APK; o clone do fork traz o
   código e a UI do vídeo, bastando recolocar o arquivo em `res/raw` para builds
   com vídeo. O commit local foi refeito sem o binário antes do push.
+
+### Plano de 11/12/2026 — publicação do vídeo no fork
+
+O proprietário solicitou publicar o projeto e o vídeo institucional no fork. A árvore original está no commit b4c508d. A tentativa anterior com Git LFS em uma cópia temporária foi recusada pelo GitHub para este fork público; os commits dessa tentativa foram preservados na branch local `main` da cópia.
+
+Plano: em uma nova branch da cópia temporária baseada em b4c508d, armazenar o vídeo em partes menores que o limite de arquivo do GitHub, incluir um script que reconstrua o MP4 e valide seu SHA-256, atualizar as instruções e publicar o histórico resultante em `origin/main` sem forçar. Verificar a reconstrução e registrar se o envio remoto foi concluído.
